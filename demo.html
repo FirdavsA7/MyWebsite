@@ -162,7 +162,7 @@ const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('')
 const byName=(a,b)=>String(a.name).localeCompare(String(b.name));
 
 const S={teachers:[],groups:[],students:[],att:{}};
-let db=null,ready=false,date=fmt(new Date()),tab='att',cur='',role='',me=null,openT=null,formSave=null;
+let db=null,ready=false,date=fmt(new Date()),tab='att',cur='',role='admin',me=null,openT=null,formSave=null;
 tab='tch';
 
 const toast=t=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2600)};
