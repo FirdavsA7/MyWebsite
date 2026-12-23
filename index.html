@@ -293,7 +293,7 @@ function setL(t,prev){
   v.login=v.login.toLowerCase();
   if(!await loginApi({action:'set',tid:t.id,...v})){setL(t,v);return}
   form('Login tayyor',[{k:'l',l:'Login',v:v.login},{k:'p',l:'Parol (keyin qayta ko\'rinmaydi)',v:v.password}],'Nusxa olish',async()=>{
-   try{await navigator.clipboard.writeText(location.origin+'\nLogin: '+v.login+'\nParol: '+v.password);toast('Nusxa olindi')}catch(e){toast('Login: '+v.login+' · Parol: '+v.password)}
+   try{await navigator.clipboard.writeText(location.origin+location.pathname+'\nLogin: '+v.login+'\nParol: '+v.password);toast('Nusxa olindi')}catch(e){toast('Login: '+v.login+' · Parol: '+v.password)}
   });
  });
 }
