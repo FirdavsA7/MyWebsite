@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D to'y taklifnomasi buyurtma qilish</title>
+<meta name="description" content="Mehmon havolani ochadi, 3D zalga kiradi, rasmlaringizni ko'radi va kelishini bildiradi. To'yingiz uchun buyurtma bering.">
+<meta property="og:title" content="3D to'y taklifnomasi">
+<meta property="og:description" content="Mehmonlaringiz to'yingizga telefondan kirib ko'radi.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#241326;--plum2:#3a1d3c;--gold:#e8c27a;--ink:#2a2220;--mute:#6d5f5a;--paper:#fffaf4;--line:#e6d6c4}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--plum);color:#fbeff5;font:17px/1.55 Manrope,system-ui,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;text-wrap:balance;line-height:1.02}
+h1{font-size:clamp(46px,9vw,84px)}h2{font-size:clamp(36px,6vw,56px)}
+.hero{display:grid;gap:34px;padding-top:44px;padding-bottom:64px;align-items:center}
+.hero p{margin:20px 0 28px;max-width:40ch;color:#dfc7d6;font-size:18px}
+.pic{display:block;width:min(330px,80vw);margin:0 auto;aspect-ratio:3/4.4;border-radius:999px 999px 16px 16px;overflow:hidden;outline:1px solid #e8c27a88;outline-offset:8px}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:1px solid var(--gold);border-radius:99px;background:var(--gold);color:#2a1530;font:700 16px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.line{background:none;color:#fbeff5;border-color:#8d6a86}
+.btn:disabled{opacity:.6}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.what{background:var(--plum2);padding:64px 0}
+.what ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:0 40px}
+.what li{padding:18px 0;border-top:1px solid #6b476a}
+.what b{display:block;font:600 25px/1.15 "Cormorant Garamond",serif;color:var(--gold);margin-bottom:4px}
+.paper{background:var(--paper);color:var(--ink);padding:64px 0 80px}
+.pks{display:grid;gap:14px;margin:28px 0 0}
+.pks label{display:block;position:relative;padding:22px 22px 20px;border:1px solid var(--line);border-radius:18px;cursor:pointer;background:#fff}
+.pks label:has(input:checked){border-color:#8a6526;box-shadow:inset 0 0 0 1px #8a6526}
+.pks input{position:absolute;top:26px;right:22px;width:22px;height:22px;accent-color:#8a6526}
+.pks h3{font-size:32px;font-weight:600;padding-right:40px}.pks strong{display:block;font-size:19px;margin:4px 0 10px;color:#7a5620}
+.pks ul{padding-left:18px;color:var(--mute);font-size:15.5px}
+form{margin-top:48px;max-width:680px}
+form .g{display:grid;gap:0 16px}
+form label.f{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+form label.ck{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:14px;font-weight:600;font-size:16px;cursor:pointer}form label.ck input{width:22px;height:22px;flex:none;accent-color:#8a6526}
+form input.t,form textarea{width:100%;min-height:50px;padding:12px 14px;font:400 16px Manrope,system-ui,sans-serif;color:inherit;border:1px solid #cdbba6;border-radius:12px;background:#fff}
+form textarea{min-height:92px;resize:vertical}
+form .btn{width:100%;margin-top:22px;background:#8a6526;border-color:#8a6526;color:#fff}
+.note{font-size:15px;color:var(--mute);margin-top:12px}.err{color:#a3342f;font-weight:600;margin-top:12px}
+#ok{margin-top:36px;max-width:560px}#ok p{margin:14px 0 22px}#ok .btn{background:#8a6526;border-color:#8a6526;color:#fff}
+.hp{position:absolute;left:-9999px}
+footer{padding:34px 0 44px;color:#dfc7d6;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{color:var(--gold);padding:8px 0}
+a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ff9cc4;outline-offset:3px}
+@media(min-width:820px){.hero{grid-template-columns:1.25fr .75fr;padding-top:72px;padding-bottom:90px}.what ul{grid-template-columns:1fr 1fr}.pks{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}form .g{grid-template-columns:1fr 1fr}.what,.paper{padding-top:88px;padding-bottom:96px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <div><h1>To'yingizga telefondan kirib ko'rishsin</h1>
+  <p>Mehmon havolani ochadi va 3D zal ichida yuradi. Yo'lda rasmlaringiz, sana va manzil, oxirida esa siz ikkingiz.</p>
+  <div class="acts"><a class="btn" href="#buyurtma">Buyurtma berish</a><a class="btn line" href="../">Namunani ochish</a></div></div>
+  <a class="pic" href="../" aria-label="Namuna taklifnomani ochish"><img src="namuna.jpg" width="600" height="880" alt="Binafsha to'y zali: gullar, shamlar va sahnadagi kelin-kuyov"></a>
+</header>
+<section class="what"><div class="wrap"><h2>Bitta havolada hammasi bor</h2><ul>
+  <li><b>Sizning rasmlaringiz</b>Zal bo'ylab ramkalarda 6 tagacha rasm turadi.</li>
+  <li><b>Sana va sanoq</b>To'ygacha necha kun, soat va daqiqa qolgani ko'rinadi.</li>
+  <li><b>Manzil xaritada</b>Bitta bosishda Yandex yoki Google xaritada yo'l ochiladi.</li>
+  <li><b>Kim kelishini bilasiz</b>Mehmon kelishini va necha kishi bo'lishini shu yerda yozadi.</li>
+  <li><b>Toyona va tabriklar</b>Xohlasangiz, mehmon kartangizga toyona yuboradi va tabrik qoldiradi. Premium paketda.</li>
+</ul></div></section>
+<main class="paper" id="buyurtma"><div class="wrap">
+  <div id="order"><h2>Buyurtma berish</h2>
+  <p class="note">Ma'lumot qoldiring, siz bilan bog'lanamiz va zal dizaynlarini ko'rsatamiz.</p>
+  <form id="f" novalidate>
+    <div class="pks" id="pks" role="radiogroup" aria-label="Paket"></div>
+    <div class="g">
+      <div><label class="f" for="n">Ismingiz</label><input class="t" id="n" maxlength="80" autocomplete="name" required></div>
+      <div><label class="f" for="p">Telefon raqamingiz</label><input class="t" id="p" type="tel" maxlength="24" autocomplete="tel" value="+998 " required></div>
+      <div><label class="f" for="g">Kuyov ismi</label><input class="t" id="g" maxlength="40"></div>
+      <div><label class="f" for="b">Kelin ismi</label><input class="t" id="b" maxlength="40"></div>
+      <div><label class="f" for="d">To'y sanasi</label><input class="t" id="d" type="date"></div>
+      <div><label class="f" for="v">To'yxona</label><input class="t" id="v" maxlength="160"></div>
+    </div>
+    <div id="gw" hidden><label class="ck"><input type="checkbox" id="gf">Toyona sahifasi ham bo'lsin</label>
+    <p class="note" style="margin-top:0">Mehmon xohlasa, sizning kartangizga toyona yuborib, tabrik yozadi. Kimdan qancha tushganini alohida yopiq sahifada ko'rasiz. Karta ma'lumotini bu yerga yozmang, keyin so'raymiz.</p></div>
+    <label class="f" for="t">Istaklaringiz</label><textarea id="t" maxlength="500"></textarea>
+    <div class="hp" aria-hidden="true"><label>Sayt<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+    <div class="err" id="e" role="alert"></div>
+    <button class="btn" id="s">Buyurtmani yuborish</button>
+    <p class="note">Hozir pul to'lanmaydi. Ism va telefoningiz faqat siz bilan bog'lanish uchun kerak.</p>
+  </form></div>
+  <div id="ok" tabindex="-1" hidden><h2>Rahmat, buyurtmangiz keldi</h2><p id="okp">Tez orada siz bilan bog'lanamiz.</p><a class="btn" id="oktg" target="_blank" rel="noopener" hidden>Telegramda yozish</a></div>
+</div></main>
+<footer><div class="wrap" id="ft"></div></footer>
+<script src="../config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), H = {apikey: TK_CONFIG.key, Authorization: "Bearer " + TK_CONFIG.key, "Content-Type": "application/json"}; let shop = {packages: []};
+const som = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+const link = (t, h) => { const a = document.createElement("a"); a.textContent = t; a.href = h; if (/^http/.test(h)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+$("d").min = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
+(async () => {
+  try { const r = await fetch(TK_CONFIG.url + "/rest/v1/tk_settings?key=eq.shop&select=value", {headers: H}); if (r.ok) shop = Object.assign(shop, ((await r.json())[0] || {}).value); } catch (e) {}
+  (shop.packages || []).forEach((p, i) => {
+    const l = document.createElement("label"), r = document.createElement("input"), h = document.createElement("h3"), s = document.createElement("strong"), u = document.createElement("ul");
+    r.type = "radio"; r.name = "pk"; r.value = p.name; r.checked = !i; h.textContent = p.name; s.textContent = p.price ? som(p.price) : "Narxi kelishiladi";
+    (p.items || []).forEach(x => { const li = document.createElement("li"); li.textContent = x; u.append(li); }); l.append(r, h, s, u); $("pks").append(l);
+  });
+  const gift = () => { const c = document.querySelector("[name=pk]:checked"), p = (shop.packages || []).find(x => c && x.name === c.value); $("gw").hidden = !(p && p.gift); };
+  $("pks").addEventListener("change", gift); gift();
+  if (shop.telegram) $("ft").append(link("Telegram: @" + shop.telegram, "https://t.me/" + encodeURIComponent(shop.telegram)));
+  if (shop.phone) $("ft").append(link(shop.phone, "tel:" + shop.phone.replace(/[^\d+]/g, "")));
+  if (shop.instagram) $("ft").append(link("Instagram: @" + shop.instagram, "https://instagram.com/" + encodeURIComponent(shop.instagram)));
+  if (shop.open === false) { $("f").hidden = true; document.querySelector("#order .note").textContent = "Hozircha yangi buyurtma olinmayapti. Birozdan keyin qayta kirib ko'ring."; }
+})();
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault(); const e = $("e"), v = id => $(id).value.trim(); e.textContent = "";
+  if (v("hp")) return;
+  if (v("n").length < 2) { e.textContent = "Ismingizni yozing."; $("n").focus(); return; }
+  if (v("p").replace(/\D/g, "").length < 9 || v("p").replace(/\D/g, "") === "998" || !/^\+?[0-9 ()-]{7,24}$/.test(v("p"))) { e.textContent = "Telefon raqamingizni to'liq yozing, masalan +998 90 123 45 67."; $("p").focus(); return; }
+  const pk = document.querySelector("[name=pk]:checked"), row = {name: v("n"), phone: v("p"), groom: v("g"), bride: v("b"), event_date: v("d") || null, venue: v("v"), package: pk ? pk.value : "", note: v("t"), gift: !$("gw").hidden && $("gf").checked};
+  $("s").disabled = true; $("s").textContent = "Yuborilmoqda…";
+  try {
+    const r = await fetch(TK_CONFIG.url + "/rest/v1/tk_orders", {method: "POST", headers: {...H, Prefer: "return=minimal"}, body: JSON.stringify(row)});
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.code === "P0001" ? j.message + "." : "Yuborib bo'lmadi. Birozdan keyin qayta urinib ko'ring."); }
+    $("order").hidden = true; $("ok").hidden = false; $("ok").focus(); $("ok").scrollIntoView({block: "center"});
+    if (shop.telegram) { $("oktg").href = "https://t.me/" + encodeURIComponent(shop.telegram) + "?text=" + encodeURIComponent("Assalomu alaykum! 3D taklifnomaga buyurtma qoldirdim. Ismim " + row.name + "."); $("oktg").hidden = false; }
+  } catch (x) { e.textContent = x instanceof TypeError ? "Internetni tekshirib, qayta yuboring." : x.message; }
+  $("s").disabled = false; $("s").textContent = "Buyurtmani yuborish";
+});
+}
+</script>
+</body>
+</html>

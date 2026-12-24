@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boshqaruv — To'y taklifnomasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#b8924a;--gold-d:#8a6526;--ink:#2a2220;--mute:#7a6d66;--line:#eadccb;--bg:#f7f1ea;--card:#fffdf9;--plum:#2a1430;--ok:#2f7d4f;--bad:#b3403f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
+a{color:var(--gold-d)}
+.btn{appearance:none;border:1px solid transparent;cursor:pointer;min-height:42px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.gold{background:linear-gradient(180deg,#c09548,#8a6526);box-shadow:0 8px 20px -10px #8a6526}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#d8c8b4}
+.btn.danger{background:transparent;color:var(--bad);border-color:#e6c3c0}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e7b7b4;outline-offset:2px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--mute);margin-top:5px}
+.err{color:var(--bad);font-size:14px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transition:.3s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* kirish */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 70% at 50% 20%,#5b2a57 0%,#2a1430 55%,#140a18 100%)}
+.lcard{width:min(400px,100%);background:var(--card);border-radius:24px;padding:34px 28px 28px;box-shadow:0 30px 80px -30px #000}
+.lcard h1{font-size:38px;line-height:1.05}
+.lcard p{color:var(--mute);margin:6px 0 4px}
+
+/* asosiy */
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,32px);background:rgba(247,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header h1{font-size:26px}
+header .r{display:flex;gap:8px;align-items:center}
+#who{font-size:13px;color:var(--mute)}
+@media (max-width:620px){#who{display:none}}
+main{max-width:1100px;margin:0 auto;padding:22px clamp(14px,4vw,32px) 60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font:600 34px/1 "Cormorant Garamond",serif}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.bar input{max-width:320px;flex:1}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.w h3{font-size:27px;line-height:1.1}
+.w .meta{color:var(--mute);font-size:14px}
+.w .slug{font-size:13px;color:var(--gold-d);word-break:break-all}
+.w .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#f2e8da;color:#7a5a22}
+.pill.off{background:#eee;color:#888}
+.thumbs{display:flex;gap:4px}
+.thumbs img{width:44px;height:58px;object-fit:cover;border-radius:6px;background:#eee}
+.empty{text-align:center;color:var(--mute);padding:50px 20px;border:1px dashed #d8c8b4;border-radius:20px}
+
+/* panel (tahrirlash / javoblar) */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(30,18,24,.5);display:flex;justify-content:flex-end}
+.panel{width:min(640px,100%);height:100%;overflow:auto;background:var(--bg);padding:0;box-shadow:-20px 0 60px -20px rgba(0,0,0,.4)}
+.ph{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.ph h2{font-size:28px}
+.pb{padding:4px 22px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px 16px;margin-top:16px}
+.sec h4{margin:14px 0 0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-d)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.ph-item{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#eee;border:1px solid var(--line)}
+.ph-item img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-item .tools{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:6px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.ph-item .tools button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-weight:700}
+.ph-item .n{position:absolute;top:6px;left:6px;font-size:11px;font-weight:700;background:rgba(255,255,255,.9);border-radius:99px;padding:1px 8px}
+.ph-add{aspect-ratio:3/4;border:1.5px dashed #cdb894;border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--gold-d);font-weight:600;cursor:pointer;background:#fffaf2;padding:8px;font-size:13px}
+.ph-add input{display:none}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600}
+.toggle input{width:20px;height:20px;min-height:0}
+.links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.link{display:flex;gap:6px;align-items:center}
+.link code{flex:1;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;overflow:auto;white-space:nowrap}
+.foot{position:sticky;bottom:0;display:flex;gap:10px;justify-content:space-between;padding:14px 22px;background:var(--bg);border-top:1px solid var(--line);margin-top:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+td.no{color:var(--bad);font-weight:600}td.yes{color:var(--ok);font-weight:600}
+.tw{overflow:auto}
+@media(max-width:560px){.bar{flex-wrap:wrap}.bar #q{flex:1 1 100%}.bar .btn{flex:1}}
+.dzs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.dzs button{padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;font:600 12.5px/1.25 Manrope,system-ui,sans-serif;color:inherit;text-align:left}
+.dzs img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}.dzs span{display:block;padding:7px 8px 9px}
+.dzs button.on{border-color:#b8924a;box-shadow:0 0 0 3px rgba(184,146,74,.25)}.dzs button.on span{background:#f6ecd9}
+audio{width:100%;margin-top:10px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px clamp(14px,4vw,32px) 0;max-width:1100px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:600;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav button b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:#d8454f;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.o{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:7px}
+.o.new{border-color:#d8454f}
+.o .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.o h3{font-size:25px;line-height:1.1}
+.o .meta{font-size:14px;color:var(--mute)}
+.o select{min-height:38px;padding:4px 10px;width:auto;font-size:14px;font-weight:600}
+.o .sum{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:#f6ecd9;font-size:14px}
+.o .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.o p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.fl{display:flex;gap:6px;flex-wrap:wrap}
+.fl button{min-height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.fl button.on{background:#f0dfbd;border-color:var(--gold)}
+.halls{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 14px}
+.halls img{display:block;width:100%;aspect-ratio:3/4.4;object-fit:cover;border-radius:99px 99px 12px 12px}
+.halls h3{font-size:21px;line-height:1.15;margin:9px 0 2px}.halls p{margin:0 0 9px;font-size:13px;line-height:1.35;color:var(--mute)}
+.halls .btn{width:100%;margin-top:6px}
+.pk{border:1px solid var(--line);border-radius:14px;padding:2px 14px 14px;margin-top:12px;background:#fff}
+.tot td{font-weight:700}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.stat b{font-size:27px}.sm{min-height:40px!important}}
+</style>
+</head>
+<body>
+
+<!-- KIRISH -->
+<section id="login" hidden>
+  <form class="lcard" id="lform">
+    <h1>Boshqaruv paneli</h1>
+    <p>To'y taklifnomalarini qo'shish va mehmon javoblarini ko'rish.</p>
+    <label for="le">Email</label>
+    <input id="le" type="email" required autocomplete="username">
+    <label for="lp">Parol</label>
+    <input id="lp" type="password" required autocomplete="current-password">
+    <button class="btn gold" style="width:100%;margin-top:20px" id="lbtn">Kirish</button>
+    <div class="err" id="lerr"></div>
+  </form>
+</section>
+
+<!-- ASOSIY -->
+<section id="app" hidden>
+  <header>
+    <h1>Boshqaruv</h1>
+    <div class="r"><span id="who"></span><button class="btn ghost sm" id="out">Chiqish</button></div>
+  </header>
+  <nav id="nav" aria-label="Bo'limlar"></nav>
+  <main>
+    <section data-tab="buyurtmalar">
+      <div class="bar"><input id="oq" type="search" placeholder="Ism yoki telefon bo'yicha qidirish"><button class="btn gold" id="oadd">+ Buyurtma yozish</button></div>
+      <div class="bar fl" id="ofl"></div>
+      <div class="cards" id="olist"></div>
+    </section>
+    <section data-tab="taklifnomalar" hidden>
+      <div class="stats">
+        <div class="stat"><b id="sW">0</b><span>Taklifnomalar</span></div>
+        <div class="stat"><b id="sU">0</b><span>Yaqin to'ylar</span></div>
+        <div class="stat"><b id="sR">0</b><span>Javoblar</span></div>
+        <div class="stat"><b id="sG">0</b><span>Keladigan mehmonlar</span></div>
+      </div>
+      <div class="bar">
+        <input id="q" type="search" placeholder="Ism yoki havola bo'yicha qidirish">
+        <button class="btn gold" id="add">+ Yangi taklifnoma</button>
+      </div>
+      <div id="list"></div>
+    </section>
+    <section data-tab="zallar" hidden>
+      <p class="hint" style="margin:0 0 16px;font-size:14px">Zallarni faqat siz ko'rasiz. Mijozga o'z telefoningizdan ko'rsating, tanlaganida shu zalda taklifnoma oching.</p>
+      <div class="halls" id="halls"></div>
+    </section>
+    <section data-tab="hisob" hidden><div id="money"></div></section>
+    <section data-tab="sozlamalar" hidden><div id="sett" style="max-width:640px"></div></section>
+  </main>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="../lib/supabase.js"></script>
+<script src="../config.js"></script>
+<script src="../halls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "value") e.value = v;
+    else if (k === "checked") e.checked = !!v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+function toast(t) { const x = $("toast"); x.textContent = t; x.classList.add("show"); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove("show"), 2200); }
+const MONTHS = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+function tkParts(iso) {
+  const p = {}; for (const x of new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Tashkent", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date(iso))) p[x.type] = x.value;
+  return {date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}`, label: `${+p.day}-${MONTHS[+p.month - 1]}, ${p.year} · ${p.hour}:${p.minute}`};
+}
+// lotin harflariga o'girib, havola uchun qisqa nom
+function slugify(s) {
+  const map = {"а":"a","б":"b","в":"v","г":"g","ғ":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","қ":"q","л":"l","м":"m","н":"n","о":"o","ў":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ҳ":"h","ц":"s","ч":"ch","ш":"sh","ъ":"","ь":"","э":"e","ю":"yu","я":"ya","ы":"i"};
+  return s.toLowerCase().split("").map(c => map[c] ?? c).join("").replace(/[`'ʻʼ‘’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+}
+const SITE = location.origin + location.pathname.replace(/\/boshqaruv\/?(index\.html)?$/, "/");
+const linkFor = (slug, guest) => SITE + "?t=" + encodeURIComponent(slug) + (guest ? "&m=" + encodeURIComponent(guest) : "");
+
+if (!window.supabase || !window.TK_CONFIG) {
+  document.body.innerHTML = "<p style='padding:30px'>config.js topilmadi yoki Supabase kutubxonasi yuklanmadi.</p>";
+  throw new Error("config");
+}
+const sb = window.supabase.createClient(TK_CONFIG.url, TK_CONFIG.key);
+let WEDDINGS = [], RSVP_COUNT = {};
+
+/* ---------- kirish ---------- */
+async function boot() {
+  const {data: {session}} = await sb.auth.getSession();
+  if (!session) { $("login").hidden = false; $("app").hidden = true; return; }
+  const {data: adm} = await sb.from("tk_admins").select("user_id").eq("user_id", session.user.id).maybeSingle();
+  if (!adm) {
+    await sb.auth.signOut();
+    $("login").hidden = false; $("app").hidden = true;
+    $("lerr").textContent = "Bu akkauntga boshqaruv ruxsati berilmagan.";
+    return;
+  }
+  $("who").textContent = session.user.email;
+  $("login").hidden = true; $("app").hidden = false;
+  tab(TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : "buyurtmalar");
+  await load(); drawSettings();
+  clearInterval(boot.t); boot.t = setInterval(checkNew, 60000);
+}
+$("lform").addEventListener("submit", async e => {
+  e.preventDefault(); $("lerr").textContent = ""; $("lbtn").disabled = true; $("lbtn").textContent = "Kirilmoqda…";
+  const {error} = await sb.auth.signInWithPassword({email: $("le").value.trim(), password: $("lp").value});
+  $("lbtn").disabled = false; $("lbtn").textContent = "Kirish";
+  if (error) { $("lerr").textContent = /invalid/i.test(error.message) ? "Email yoki parol noto'g'ri." : error.message; return; }
+  $("lp").value = ""; boot();
+});
+$("out").onclick = async () => { await sb.auth.signOut(); boot(); };
+
+/* ---------- ro'yxat ---------- */
+async function load() {
+  $("list").replaceChildren(el("div", {class: "empty"}, "Yuklanmoqda…"));
+  const [w, r] = await Promise.all([
+    sb.from("tk_weddings").select("*").order("event_at", {ascending: true}),
+    sb.from("tk_rsvp").select("wedding_id,attending,guests"),
+    loadShop()
+  ]);
+  if (w.error) { $("list").replaceChildren(el("div", {class: "empty"}, "Yuklab bo'lmadi: " + w.error.message)); return; }
+  WEDDINGS = w.data || [];
+  RSVP_COUNT = {}; let total = 0, coming = 0;
+  for (const x of r.data || []) {
+    const c = RSVP_COUNT[x.wedding_id] ||= {n: 0, yes: 0, guests: 0};
+    c.n++; total++;
+    if (x.attending) { c.yes++; c.guests += x.guests; coming += x.guests; }
+  }
+  $("sW").textContent = WEDDINGS.length;
+  $("sU").textContent = WEDDINGS.filter(x => new Date(x.event_at) > Date.now()).length;
+  $("sR").textContent = total; $("sG").textContent = coming;
+  render(); drawOrders(); drawMoney(); drawNav();
+}
+$("q").addEventListener("input", render);
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  const items = WEDDINGS.filter(w => !q || [w.groom, w.bride, w.slug, w.venue_name].join(" ").toLowerCase().includes(q));
+  if (!items.length) {
+    $("list").replaceChildren(el("div", {class: "empty", style: "grid-column:1/-1"}, WEDDINGS.length ? "Hech narsa topilmadi." : "Hali taklifnoma yo'q. “+ Yangi taklifnoma” tugmasini bosing."));
+    return;
+  }
+  $("list").replaceChildren(...items.map(w => {
+    const c = RSVP_COUNT[w.id] || {n: 0, yes: 0, guests: 0};
+    const past = new Date(w.event_at) < Date.now();
+    return el("article", {class: "w"},
+      el("h3", null, w.groom + " & " + w.bride),
+      el("div", {class: "meta"}, tkParts(w.event_at).label, w.venue_name ? " · " + w.venue_name : ""),
+      el("div", {class: "slug"}, "/" + w.slug),
+      el("div", {class: "row"},
+        el("span", {class: "pill" + (w.published ? "" : " off")}, w.published ? "Ochiq" : "Yashirin"),
+        w.preview ? el("span", {class: "pill", style: "background:#fbe3e1;color:#a3342f"}, "To'lov kutilmoqda") : null,
+        past ? el("span", {class: "pill off"}, "O'tgan") : null,
+        el("span", {class: "pill"}, TK_HALLS.get(w.theme).name),
+        el("span", {class: "pill"}, (w.photos || []).length + " rasm"),
+        el("span", {class: "pill"}, c.n + " javob · " + c.guests + " mehmon")),
+      (w.photos || []).length ? el("div", {class: "thumbs"}, w.photos.slice(0, 6).map(u => el("img", {src: u, alt: "", loading: "lazy"}))) : null,
+      el("div", {class: "row"},
+        el("button", {class: "btn sm", onclick: () => editor(w)}, "Tahrirlash"),
+        el("button", {class: "btn ghost sm", onclick: () => answers(w)}, "Javoblar"),
+        giftOf(w.id)?.enabled ? el("button", {class: "btn ghost sm", onclick: () => copy(giftLink(giftOf(w.id)))}, "Toyona havolasi") : null,
+        el("button", {class: "btn ghost sm", onclick: () => copy(linkFor(w.slug))}, "Havolani nusxalash"),
+        el("a", {class: "btn ghost sm", href: linkFor(w.slug), target: "_blank", rel: "noopener"}, "Ochish ↗")));
+  }));
+}
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); toast("Nusxalandi"); }
+  catch (e) { prompt("Nusxalang:", t); }
+}
+
+/* ---------- yon panel ---------- */
+function openPanel(title, body, foot) {
+  const ov = el("div", {class: "ov"});
+  const close = () => { ov.remove(); document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  ov.addEventListener("click", e => { if (e.target === ov) close(); });
+  document.addEventListener("keydown", esc);
+  ov.append(el("div", {class: "panel", role: "dialog", "aria-label": title},
+    el("div", {class: "ph"}, el("h2", null, title), el("button", {class: "btn ghost sm", onclick: close, "aria-label": "Yopish"}, "✕")),
+    el("div", {class: "pb"}, body), foot ? el("div", {class: "foot"}, foot) : null));
+  document.body.append(ov);
+  return close;
+}
+
+/* ---------- rasmni kichraytirib yuklash ---------- */
+function shrink(file, max = 1600) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error("rasm")), "image/jpeg", .86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Rasmni o'qib bo'lmadi")); };
+    img.src = url;
+  });
+}
+async function upload(bucket, folder, blob, ext) {
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+  const {error} = await sb.storage.from(bucket).upload(path, blob, {contentType: blob.type || undefined, upsert: false, cacheControl: "31536000"});
+  if (error) throw error;
+  return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+
+/* ---------- tahrirlash / yangi ---------- */
+function editor(w, zal, ord) {
+  const isNew = !w;
+  const d = w ? {...w, photos: [...(w.photos || [])]} : {groom: "", bride: "", slug: "", event_at: null, venue_name: "", venue_address: "", map_url: "", message: "Hayotimizning eng baxtli kunida sizni yonimizda ko'rishni istaymiz!", music_url: "", photos: [], published: true, host_side: "kuyov", theme: zal || "klassik", ...(ord ? {groom: ord.groom, bride: ord.bride, venue_name: ord.venue, slug: slugify(ord.groom + "-" + ord.bride), preview: !(ord.price && paidOf(ord) >= ord.price), event_at: ord.event_date ? ord.event_date + "T18:00:00+05:00" : null} : {})};
+  const P = d.event_at ? tkParts(d.event_at) : {date: "", time: "18:00"};
+  let slugTouched = !isNew;
+  const G = {...(giftOf(d.id) || {enabled: !!(ord && ord.gift), kelin_card: "", kelin_owner: "", kuyov_card: "", kuyov_owner: ""})}, hadG = !!giftOf(d.id);
+  const gOn = el("input", {type: "checkbox", checked: G.enabled}), g4 = v => v.replace(/\D/g, "").slice(0, 16).replace(/(.{4})(?=.)/g, "$1 ");
+  const gi = {}; for (const s of ["kelin", "kuyov"]) { gi[s] = [el("input", {id: "gc" + s, inputmode: "numeric", autocomplete: "off", maxlength: 19, value: g4(G[s + "_card"]), placeholder: "16 ta raqam"}), el("input", {id: "go" + s, maxlength: 60, autocomplete: "off", value: G[s + "_owner"], placeholder: "Kartadagi ism"})]; gi[s][0].oninput = e => { e.target.value = g4(e.target.value); }; }
+  const gBox = el("div", {hidden: !G.enabled}, ["kelin", "kuyov"].map(s => el("div", {class: "grid2"}, el("div", null, el("label", {for: "gc" + s}, s === "kelin" ? "Kelin tomoni kartasi" : "Kuyov tomoni kartasi"), gi[s][0]), el("div", null, el("label", {for: "go" + s}, "Karta egasi"), gi[s][1]))),
+    el("div", {class: "hint"}, "Bittasi bo'lsa ham yetadi. Raqam va ismni saqlashdan oldin mijoz bilan solishtiring: pul shu kartaga tushadi. Muddat, CVV va SMS kodni hech qachon so'ramang."),
+    hadG ? el("div", null, el("label", null, "Kelin-kuyov uchun yopiq havola"), el("div", {class: "link"}, el("code", null, giftLink(G)), el("button", {type: "button", class: "btn ghost sm", onclick: () => copy(giftLink(G))}, "Nusxa")), el("div", {class: "hint"}, "Faqat kelin-kuyovga bering. Havolani olgan odam toyona ro'yxatini ko'radi. ", el("button", {type: "button", class: "btn ghost sm", style: "margin-top:6px", onclick: async () => { if (!confirm("Eski havola ishlamay qoladi, yangisini kelin-kuyovga qayta yuborasiz. Davom etasizmi?")) return; const t = crypto.randomUUID(), {error} = await sb.from("tk_gift").update({token: t}).eq("wedding_id", d.id); if (error) { toast(error.message); return; } close(); toast("Havola yangilandi"); load(); }}, "Havolani almashtirish"))) : el("div", {class: "hint"}, "Kelin-kuyov uchun yopiq havola saqlagandan keyin chiqadi."));
+  gOn.onchange = () => { gBox.hidden = !gOn.checked; };
+  const fPrev = el("input", {type: "checkbox", checked: !!d.preview});
+
+  const f = {
+    groom: el("input", {id: "fg", value: d.groom, required: true, maxlength: 40, placeholder: "Masalan: Aziz"}),
+    bride: el("input", {id: "fb", value: d.bride, required: true, maxlength: 40, placeholder: "Masalan: Malika"}),
+    slug: el("input", {id: "fs", value: d.slug, required: true, maxlength: 60, placeholder: "aziz-malika"}),
+    date: el("input", {id: "fd", type: "date", value: P.date, required: true}),
+    time: el("input", {id: "ft", type: "time", value: P.time, required: true}),
+    vname: el("input", {id: "fvn", value: d.venue_name, maxlength: 80, placeholder: "Oqsaroy to'yxonasi"}),
+    vaddr: el("input", {id: "fva", value: d.venue_address, maxlength: 160, placeholder: "Toshkent sh., Chilonzor tumani"}),
+    map: el("input", {id: "fm", value: d.map_url, type: "url", placeholder: "https://yandex.uz/maps/…"}),
+    msg: el("textarea", {id: "fmsg", maxlength: 300}, d.message),
+    music: el("input", {id: "fmu", value: d.music_url, type: "url", placeholder: "https://… .mp3"}),
+    pub: el("input", {type: "checkbox", id: "fp", checked: d.published})
+  };
+  const autoSlug = () => { if (!slugTouched) f.slug.value = slugify(f.groom.value + " " + f.bride.value); updLink(); };
+  f.groom.addEventListener("input", autoSlug); f.bride.addEventListener("input", autoSlug);
+  f.slug.addEventListener("input", () => { slugTouched = true; updLink(); });
+  f.slug.addEventListener("blur", () => { f.slug.value = slugify(f.slug.value); updLink(); });
+
+  // tomon
+  const sideBtns = [["kuyov", "Kuyov tomonidan"], ["kelin", "Kelin tomonidan"]].map(([v, t]) => {
+    const b = el("button", {type: "button", class: d.host_side === v ? "on" : ""}, t);
+    b.onclick = () => { d.host_side = v; sideBtns.forEach(x => x.className = x === b ? "on" : ""); };
+    return b;
+  });
+
+  // dizayn
+  d.theme = TK_HALLS.get(d.theme).id;
+  const dzBtns = TK_HALLS.list.map((h, i) => {
+    const b = el("button", {type: "button", class: d.theme === h.id ? "on" : "", "aria-pressed": String(d.theme === h.id)}, el("img", {src: "../dizaynlar/rasm/" + h.id + ".jpg", alt: "", loading: "lazy"}), el("span", null, (i + 1) + ". " + h.name));
+    b.onclick = () => { d.theme = h.id; dzBtns.forEach(x => { x.className = x === b ? "on" : ""; x.setAttribute("aria-pressed", String(x === b)); }); };
+    return b;
+  });
+
+  // rasmlar
+  const photoBox = el("div", {class: "photos"});
+  const busy = el("div", {class: "hint"});
+  function drawPhotos() {
+    const items = d.photos.map((u, i) => el("div", {class: "ph-item"},
+      el("img", {src: u, alt: "Rasm " + (i + 1)}), el("span", {class: "n"}, i + 1),
+      el("div", {class: "tools"},
+        el("button", {type: "button", title: "Chapga", disabled: i === 0, onclick: () => { [d.photos[i - 1], d.photos[i]] = [d.photos[i], d.photos[i - 1]]; drawPhotos(); }}, "‹"),
+        el("button", {type: "button", title: "O'chirish", style: "color:#b3403f", onclick: () => { d.photos.splice(i, 1); drawPhotos(); }}, "✕"),
+        el("button", {type: "button", title: "O'ngga", disabled: i === d.photos.length - 1, onclick: () => { [d.photos[i + 1], d.photos[i]] = [d.photos[i], d.photos[i + 1]]; drawPhotos(); }}, "›"))));
+    if (d.photos.length < 6) {
+      const inp = el("input", {type: "file", accept: "image/*", multiple: true});
+      inp.onchange = async () => {
+        const files = [...inp.files].slice(0, 6 - d.photos.length); if (!files.length) return;
+        const folder = slugify(f.slug.value) || "taklifnoma";
+        for (let k = 0; k < files.length; k++) {
+          busy.textContent = `Yuklanmoqda: ${k + 1} / ${files.length}…`;
+          try { d.photos.push(await upload("tk-photos", folder, await shrink(files[k]), "jpg")); drawPhotos(); }
+          catch (e) { toast("Rasm yuklanmadi: " + e.message); }
+        }
+        busy.textContent = "";
+      };
+      items.push(el("label", {class: "ph-add"}, inp, el("span", null, "+ Rasm qo'shish", el("br"), el("small", {style: "font-weight:400;color:#7a6d66"}, (6 - d.photos.length) + " ta joy bor"))));
+    }
+    photoBox.replaceChildren(...items);
+  }
+  drawPhotos();
+
+  // musiqa: avtomatik yoki o'zining fayli
+  const mInp = el("input", {type: "file", accept: ".mp3,audio/mpeg", style: "display:none"});
+  const mBtn = el("label", {class: "btn ghost sm", style: "margin-top:8px"}, mInp, "♪ MP3 yuklash");
+  const mPrev = el("audio", {controls: true, preload: "none"}), mNote = el("div", {class: "hint"});
+  const mOwn = el("div", null, mBtn, el("label", {for: "fmu"}, "yoki MP3 havolasi"), f.music, mPrev, mNote);
+  let ownMusic = !!d.music_url;
+  const mSeg = [[false, "Avtomatik musiqa"], [true, "O'zim qo'yaman"]].map(([v, t]) => { const b = el("button", {type: "button"}, t); b.onclick = () => { ownMusic = v; drawMusic(); }; b._v = v; return b; });
+  function drawMusic() { mSeg.forEach(b => b.className = b._v === ownMusic ? "on" : ""); mOwn.hidden = !ownMusic; const u = f.music.value.trim(); mPrev.hidden = !u; if (u && mPrev.getAttribute("src") !== u) mPrev.src = u; if (!ownMusic) mPrev.pause(); }
+  f.music.addEventListener("change", drawMusic); drawMusic();
+  mInp.onchange = async () => {
+    const file = mInp.files[0]; mInp.value = ""; if (!file) return;
+    if (!/\.mp3$/i.test(file.name) && !/mpeg|mp3/.test(file.type)) { mNote.textContent = "Faqat MP3 fayl yuklanadi. Boshqa formatni avval MP3 ga o'giring."; return; }
+    if (file.size > 15 * 1024 * 1024) { mNote.textContent = "Fayl 15 MB dan katta. Kichikrog'ini tanlang."; return; }
+    mNote.textContent = "Musiqa yuklanmoqda…"; save.disabled = true;
+    try { f.music.value = await upload("tk-music", slugify(f.slug.value) || "taklifnoma", new Blob([file], {type: "audio/mpeg"}), "mp3"); mNote.textContent = "Yuklandi: " + file.name + ". Endi «" + save.textContent + "» tugmasini bosing."; drawMusic(); }
+    catch (e) { mNote.textContent = "Musiqa yuklanmadi: " + e.message; }
+    save.disabled = false;
+  };
+
+  // havolalar
+  const mainLink = el("code"), guestName = el("input", {placeholder: "Mehmon ismi, masalan: Jasur aka"}), guestLink = el("code");
+  function updLink() {
+    const s = slugify(f.slug.value) || "…";
+    mainLink.textContent = linkFor(s);
+    guestLink.textContent = linkFor(s, guestName.value.trim());
+  }
+  guestName.addEventListener("input", updLink); updLink();
+  const tg = () => "https://t.me/share/url?url=" + encodeURIComponent(guestLink.textContent) + "&text=" + encodeURIComponent("Sizni to'yimizga taklif qilamiz!");
+
+  const err = el("div", {class: "err"});
+  const form = el("form", {id: "wform", novalidate: true},
+    el("div", {class: "sec"}, el("h4", null, "Kelin va kuyov"),
+      el("div", {class: "grid2"},
+        el("div", null, el("label", {for: "fg"}, "Kuyov ismi"), f.groom),
+        el("div", null, el("label", {for: "fb"}, "Kelin ismi"), f.bride)),
+      el("label", {for: "fs"}, "Havola nomi"), f.slug,
+      el("div", {class: "hint"}, "Faqat lotin harflari, raqam va chiziqcha. Ismlardan o'zi tuziladi."),
+      el("label", null, "Taklif kim tomonidan?"), el("div", {class: "seg"}, sideBtns)),
+    el("div", {class: "sec"}, el("h4", null, "Zal dizayni (" + TK_HALLS.list.length + " ta)"), el("div", {class: "hint"}, "Bu ro'yxatni faqat siz ko'rasiz. Mehmonlarga tanlangan zalning o'zi ochiladi."), el("div", {class: "dzs"}, dzBtns)),
+    el("div", {class: "sec"}, el("h4", null, "Sana va manzil"),
+      el("div", {class: "grid2"},
+        el("div", null, el("label", {for: "fd"}, "Sana"), f.date),
+        el("div", null, el("label", {for: "ft"}, "Vaqt (Toshkent)"), f.time)),
+      el("label", {for: "fvn"}, "To'yxona nomi"), f.vname,
+      el("label", {for: "fva"}, "Manzil"), f.vaddr,
+      el("label", {for: "fm"}, "Xarita havolasi (ixtiyoriy)"), f.map,
+      el("div", {class: "hint"}, "Bo'sh qolsa, to'yxona nomi va manzili bo'yicha Yandex xarita ochiladi.")),
+    el("div", {class: "sec"}, el("h4", null, "Rasmlar (6 tagacha)"),
+      el("div", {class: "hint"}, "Rasmlar zal devoridagi ramkalarga tushadi. Tartibni ‹ › bilan o'zgartiring."),
+      photoBox, busy),
+    el("div", {class: "sec"}, el("h4", null, "Matn va musiqa"),
+      el("label", {for: "fmsg"}, "Taklif matni"), f.msg,
+      el("label", null, "Musiqa (mehmon taklifnomani ochganda o'zi boshlanadi)"), el("div", {class: "seg"}, mSeg), mOwn,
+      el("label", {class: "toggle"}, f.pub, "Taklifnoma ochiq (mehmonlar ko'ra oladi)"),
+      el("label", {class: "toggle"}, fPrev, "«Namuna» yozuvi tursin (to'lovgacha)"),
+      el("div", {class: "hint"}, "Mijoz ko'rib tekshiradi, lekin ekranda «Namuna» deb turadi. Buyurtma to'liq to'langanda yozuv o'zi olinadi.")),
+    el("div", {class: "sec"}, el("h4", null, "Toyona va tabrik"), el("label", {class: "toggle"}, gOn, "Toyona sahifasi yoqilsin"), gBox),
+    el("div", {class: "sec"}, el("h4", null, "Havolalar"),
+      el("div", {class: "links"},
+        el("label", {style: "margin:6px 0 0"}, "Umumiy havola"),
+        el("div", {class: "link"}, mainLink, el("button", {type: "button", class: "btn ghost sm", onclick: () => copy(mainLink.textContent)}, "Nusxa")),
+        el("label", {style: "margin:6px 0 0"}, "Shaxsiy havola (mehmon ismi bilan kutib oladi)"), guestName,
+        el("div", {class: "link"}, guestLink, el("button", {type: "button", class: "btn ghost sm", onclick: () => copy(guestLink.textContent)}, "Nusxa"),
+          el("button", {type: "button", class: "btn ghost sm", onclick: () => window.open(tg(), "_blank")}, "Telegram"))),
+      isNew ? el("div", {class: "hint"}, "Havola saqlangandan keyin ishlaydi.") : null),
+    err);
+
+  const save = el("button", {class: "btn gold", type: "submit", form: "wform"}, isNew ? "Yaratish" : "Saqlash");
+  const del = isNew ? el("span") : el("button", {class: "btn danger", type: "button", onclick: async () => {
+    if (!confirm(`${d.groom} & ${d.bride} taklifnomasi va unga kelgan barcha javoblar butunlay o'chadi. Davom etasizmi?`)) return;
+    const {error} = await sb.from("tk_weddings").delete().eq("id", d.id);
+    if (error) { err.textContent = error.message; return; }
+    close(); toast("O'chirildi"); load();
+  }}, "O'chirish");
+  const close = openPanel(isNew ? "Yangi taklifnoma" : d.groom + " & " + d.bride, form, [del, save]);
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.textContent = "";
+    const slug = slugify(f.slug.value); f.slug.value = slug;
+    if (!f.groom.value.trim() || !f.bride.value.trim()) { err.textContent = "Kelin va kuyov ismini yozing."; return; }
+    if (["boshqaruv", "dizaynlar", "buyurtma", "toyona", "namuna", "lib", "supabase"].includes(slug) && !(d.slug === slug && !isNew)) { err.textContent = "Bu havola nomi saytning o'ziga kerak. Boshqasini yozing."; return; }
+    if (slug.length < 3) { err.textContent = "Havola nomi kamida 3 ta belgidan iborat bo'lsin."; return; }
+    if (!f.date.value || !f.time.value) { err.textContent = "Sana va vaqtni tanlang."; return; }
+    const row = {
+      groom: f.groom.value.trim(), bride: f.bride.value.trim(), slug,
+      event_at: `${f.date.value}T${f.time.value}:00+05:00`,
+      venue_name: f.vname.value.trim(), venue_address: f.vaddr.value.trim(), map_url: f.map.value.trim(),
+      message: f.msg.value.trim(), music_url: ownMusic ? f.music.value.trim() : "", theme: d.theme, photos: d.photos,
+      published: f.pub.checked, host_side: d.host_side, preview: fPrev.checked, updated_at: new Date().toISOString()
+    };
+    if (ownMusic && !row.music_url) { err.textContent = "MP3 yuklang yoki «Avtomatik musiqa»ni tanlang."; return; }
+    const gr = {enabled: gOn.checked, updated_at: new Date().toISOString()}; for (const s of ["kelin", "kuyov"]) { gr[s + "_card"] = gi[s][0].value.replace(/\D/g, ""); gr[s + "_owner"] = gi[s][1].value.trim(); }
+    if (gOn.checked) for (const s of ["kelin", "kuyov"]) { const c = gr[s + "_card"]; if (c && c.length !== 16) { err.textContent = "Karta raqami 16 ta raqamdan iborat bo'lsin (" + s + " tomoni)."; return; } if (c && !gr[s + "_owner"]) { err.textContent = "Karta egasining ismini yozing (" + s + " tomoni)."; return; } }
+    if (gOn.checked && !gr.kelin_card && !gr.kuyov_card && !confirm("Karta yozilmagan. Mehmonlar faqat tabrik yozadi, toyona yubora olmaydi. Shunday saqlansinmi?")) return;
+    if (!gOn.checked) for (const s of ["kelin", "kuyov"]) if (gr[s + "_card"].length !== 16) gr[s + "_card"] = "";
+    save.disabled = true; save.textContent = "Saqlanmoqda…";
+    const q = isNew ? sb.from("tk_weddings").insert(row).select("id").single() : sb.from("tk_weddings").update(row).eq("id", d.id);
+    const {data: made, error} = await q;
+    save.disabled = false; save.textContent = isNew ? "Yaratish" : "Saqlash";
+    if (error) { err.textContent = /duplicate|unique/i.test(error.message) ? "Bu havola nomi band. Boshqasini yozing." : error.message; return; }
+    if (gOn.checked || hadG) { const u = await sb.from("tk_gift").upsert({wedding_id: isNew ? made.id : d.id, ...gr}); if (u.error) alert("Taklifnoma saqlandi, lekin toyona sozlamasi saqlanmadi: " + u.error.message); }
+    if (ord && made) { const u = await sb.from("tk_orders").update({wedding_id: made.id, ...(["yangi", "boglandi"].includes(ord.status) ? {status: "jarayon"} : {})}).eq("id", ord.id); if (u.error) alert("Taklifnoma yaratildi, lekin buyurtmaga bog'lanmadi: " + u.error.message); }
+    close(); toast(isNew ? "Taklifnoma yaratildi" : "Saqlandi"); load();
+  });
+  setTimeout(() => (isNew ? f.groom : f.date).focus(), 50);
+}
+$("add").onclick = () => editor(null);
+
+/* ---------- mehmon javoblari ---------- */
+async function answers(w) {
+  const box = el("div", null, el("p", {class: "hint"}, "Yuklanmoqda…"));
+  openPanel("Javoblar: " + w.groom + " & " + w.bride, box);
+  const {data, error} = await sb.from("tk_rsvp").select("*").eq("wedding_id", w.id).order("created_at", {ascending: false});
+  if (error) { box.replaceChildren(el("p", {class: "err"}, error.message)); return; }
+  const rows = data || [];
+  const yes = rows.filter(r => r.attending), sum = a => a.reduce((s, r) => s + r.guests, 0);
+  const sideN = s => sum(yes.filter(r => r.side === s));
+  function csv() {
+    const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [["Ism", "Tomon", "Keladimi", "Necha kishi", "Izoh", "Sana"].join(";")]
+      .concat(rows.map(r => [r.guest_name, r.side === "kelin" ? "Kelin" : r.side === "kuyov" ? "Kuyov" : "", r.attending ? "Ha" : "Yo'q", r.attending ? r.guests : 0, r.note, new Date(r.created_at).toLocaleString("uz")].map(esc).join(";")));
+    const a = el("a", {href: URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], {type: "text/csv"})), download: w.slug + "-mehmonlar.csv"});
+    a.click();
+  }
+  const body = [
+    el("div", {class: "stats", style: "margin-top:16px"},
+      el("div", {class: "stat"}, el("b", null, rows.length), el("span", null, "Javob")),
+      el("div", {class: "stat"}, el("b", null, sum(yes)), el("span", null, "Keladi (kishi)")),
+      el("div", {class: "stat"}, el("b", null, sideN("kuyov")), el("span", null, "Kuyov tomoni")),
+      el("div", {class: "stat"}, el("b", null, sideN("kelin")), el("span", null, "Kelin tomoni"))),
+    rows.length ? el("button", {class: "btn ghost sm", onclick: csv}, "⬇ Excel uchun yuklab olish (CSV)") : null,
+    rows.length ? el("div", {class: "tw"}, el("table", null,
+      el("thead", null, el("tr", null, ["Ism", "Tomon", "Javob", "Izoh", ""].map(h => el("th", null, h)))),
+      el("tbody", null, rows.map(r => {
+        const tr = el("tr", null,
+          el("td", null, el("b", null, r.guest_name), el("div", {class: "hint"}, new Date(r.created_at).toLocaleDateString("uz"))),
+          el("td", null, r.side === "kelin" ? "Kelin" : r.side === "kuyov" ? "Kuyov" : "—"),
+          el("td", {class: r.attending ? "yes" : "no"}, r.attending ? "Keladi · " + r.guests + " kishi" : "Kelmaydi"),
+          el("td", null, r.note || ""),
+          el("td", null, el("button", {class: "btn danger sm", title: "O'chirish", onclick: async () => {
+            if (!confirm(r.guest_name + " javobi o'chirilsinmi?")) return;
+            const {error} = await sb.from("tk_rsvp").delete().eq("id", r.id);
+            if (error) { toast(error.message); return; }
+            tr.remove(); toast("O'chirildi"); load();
+          }}, "✕")));
+        return tr;
+      })))) : el("div", {class: "empty", style: "margin-top:16px"}, "Hali hech kim javob bermagan.")
+  ];
+  box.replaceChildren(...body.filter(Boolean));
+}
+
+/* ---------- bo'limlar ---------- */
+const TABS = [["buyurtmalar", "Buyurtmalar"], ["taklifnomalar", "Taklifnomalar"], ["zallar", "Zallar"], ["hisob", "Hisob"], ["sozlamalar", "Sozlamalar"]];
+let GIFTS = [], ORDERS = [], PAYS = [], SHOP = {packages: []}, PAYTEXT = "", OF = "faol", CUR = "buyurtmalar";
+function tab(id) {
+  CUR = id; document.querySelectorAll("[data-tab]").forEach(s => s.hidden = s.dataset.tab !== id);
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  drawNav(); scrollTo(0, 0);
+}
+function drawNav() {
+  const n = ORDERS.filter(o => o.status === "yangi").length;
+  $("nav").replaceChildren(...TABS.map(([id, t]) => el("button", {type: "button", class: id === CUR ? "on" : "", "aria-current": id === CUR ? "page" : null, onclick: () => tab(id)}, t, id === "buyurtmalar" && n ? el("b", null, n) : null)));
+  document.title = (n ? "(" + n + ") " : "") + "Boshqaruv — To'y taklifnomasi";
+}
+$("halls").append(...TK_HALLS.list.map((x, i) => el("article", null, el("img", {src: "../dizaynlar/rasm/" + x.id + ".jpg", alt: x.name + " zali", loading: "lazy"}), el("h3", null, (i + 1) + ". " + x.name), el("p", null, x.desc),
+  el("a", {class: "btn ghost sm", href: "../#d-" + x.id, target: "_blank", rel: "noopener"}, "Ichiga kirish ↗"), el("button", {class: "btn gold sm", onclick: () => editor(null, x.id)}, "Shu zalda ochish"))));
+
+/* ---------- pul va buyurtmalar ---------- */
+const som = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+const digits = s => +String(s || "").replace(/\D/g, "") || 0;
+const paidOf = o => PAYS.filter(p => p.order_id === o.id).reduce((s, p) => s + p.amount, 0);
+const giftOf = id => GIFTS.find(g => g.wedding_id === id), giftLink = g => SITE + "toyona/#" + g.token;
+const today = () => tkParts(new Date().toISOString()).date;
+const ST = [["yangi", "Yangi"], ["boglandi", "Bog'lanildi"], ["jarayon", "Tayyorlanmoqda"], ["tayyor", "Topshirildi"], ["bekor", "Bekor qilindi"]];
+const intl = p => { const d = String(p).replace(/\D/g, ""); return "+" + (d.length === 9 ? "998" + d : d); };
+const pair = o => o.groom || o.bride ? [o.groom, o.bride].filter(Boolean).join(" & ") : "Ismlar yozilmagan";
+async function loadShop() {
+  const [o, p, s, g] = await Promise.all([sb.from("tk_orders").select("*").order("created_at", {ascending: false}).limit(1000), sb.from("tk_payments").select("*").order("paid_on", {ascending: false}).order("created_at", {ascending: false}).limit(5000), sb.from("tk_settings").select("*"), sb.from("tk_gift").select("*")]);
+  const er = o.error || p.error || s.error || g.error; if (er) { $("olist").replaceChildren(el("div", {class: "empty", style: "grid-column:1/-1"}, "Yuklab bo'lmadi: " + er.message)); return; }
+  GIFTS = g.data || []; ORDERS = o.data || []; PAYS = p.data || [];
+  for (const x of s.data || []) { if (x.key === "shop") SHOP = {packages: [], ...x.value}; if (x.key === "pay") PAYTEXT = x.value.text || ""; }
+}
+async function checkNew() { // panel ochiq tursa, har daqiqada yangi buyurtmani tekshiradi
+  if (document.hidden && !("Notification" in window)) return;
+  const {data} = await sb.from("tk_orders").select("id").eq("status", "yangi"); if (!data) return;
+  if (data.some(x => !ORDERS.some(o => o.id === x.id))) { await loadShop(); drawOrders(); drawMoney(); drawNav(); toast("Yangi buyurtma keldi"); }
+}
+$("oq").addEventListener("input", drawOrders); $("oadd").onclick = () => orderForm(null);
+function drawOrders() {
+  const F = [["faol", "Faol", o => !["tayyor", "bekor"].includes(o.status)], ["qarz", "To'lov kutilmoqda", o => o.status !== "bekor" && o.price > paidOf(o)], ["tayyor", "Topshirildi", o => o.status === "tayyor"], ["bekor", "Bekor", o => o.status === "bekor"], ["hammasi", "Hammasi", () => true]];
+  $("ofl").replaceChildren(...F.map(([id, t, fn]) => el("button", {type: "button", class: id === OF ? "on" : "", "aria-pressed": String(id === OF), onclick: () => { OF = id; drawOrders(); }}, t + " · " + ORDERS.filter(fn).length)));
+  const s = $("oq").value.trim().toLowerCase(), L = ORDERS.filter(F.find(f => f[0] === OF)[2]).filter(o => !s || [o.name, o.phone, o.phone.replace(/\D/g, ""), o.groom, o.bride].join(" ").toLowerCase().includes(s));
+  if (!L.length) { $("olist").replaceChildren(el("div", {class: "empty", style: "grid-column:1/-1"}, ORDERS.length ? "Bu ro'yxatda buyurtma yo'q." : "Hali buyurtma yo'q. Reklamaga /buyurtma sahifasini qo'ying yoki buyurtmani o'zingiz yozing.")); return; }
+  $("olist").replaceChildren(...L.map(o => {
+    const paid = paidOf(o), left = o.price - paid, w = WEDDINGS.find(x => x.id === o.wedding_id), tel = intl(o.phone);
+    const st = el("select", {"aria-label": "Holati"}, ST.map(([v, t]) => el("option", {value: v, selected: v === o.status}, t))); st.value = o.status;
+    st.onchange = async () => { const {error} = await sb.from("tk_orders").update({status: st.value}).eq("id", o.id); if (error) { st.value = o.status; toast(error.message); return; } o.status = st.value; drawOrders(); drawMoney(); drawNav(); };
+    return el("article", {class: "o" + (o.status === "yangi" ? " new" : "")},
+      el("div", {class: "top"}, el("h3", null, o.name), st),
+      el("div", null, el("a", {href: "tel:" + tel}, tel), " · ", el("a", {href: "https://t.me/" + tel, target: "_blank", rel: "noopener"}, "Telegram")),
+      el("div", {class: "meta"}, pair(o) + (o.event_date ? " · to'y " + o.event_date.split("-").reverse().join(".") : "") + (o.package ? " · " + o.package : "") + (o.gift ? " · toyona sahifasi bilan" : "")),
+      o.venue ? el("div", {class: "meta"}, o.venue) : null, o.note ? el("p", null, "“" + o.note + "”") : null, o.admin_note ? el("p", null, el("b", null, "Eslatma: "), o.admin_note) : null,
+      el("div", {class: "sum"}, el("span", null, o.price ? "Narxi " + som(o.price) : "Narx qo'yilmagan"), el("b", {style: left > 0 ? "color:#a3342f" : "color:#2f7d4f"}, !o.price ? (paid ? "To'landi " + som(paid) : "") : left > 0 ? "Qoldi " + som(left) : "To'langan")),
+      el("div", {class: "row"},
+        w ? el("button", {class: "btn sm", onclick: () => editor(w)}, "Taklifnomasi") : el("button", {class: "btn sm", onclick: () => editor(null, null, o)}, "Taklifnoma yaratish"),
+        el("button", {class: "btn gold sm", onclick: () => payForm(o)}, "+ To'lov"),
+        el("button", {class: "btn ghost sm", onclick: () => copy(message(o, w))}, "Xabar nusxasi"),
+        el("button", {class: "btn ghost sm", onclick: () => orderForm(o)}, "Tahrirlash")),
+      el("div", {class: "hint"}, "Kelgan: " + tkParts(o.created_at).label));
+  }));
+}
+function message(o, w) {
+  const paid = paidOf(o), left = o.price - paid;
+  return ["Assalomu alaykum, " + o.name + "!", w ? pair({groom: w.groom, bride: w.bride}) + " to'y taklifnomasi tayyor:\n" + linkFor(w.slug) : "3D to'y taklifnomasi bo'yicha buyurtmangizni oldik.",
+    o.price ? "Narxi: " + som(o.price) + (paid ? "\nTo'landi: " + som(paid) : "") + (left > 0 ? "\nQoldi: " + som(left) : "") : "", left > 0 ? PAYTEXT : "", w && giftOf(w.id)?.enabled ? "Toyona va tabriklar (faqat sizlar uchun, boshqaga bermang):\n" + giftLink(giftOf(w.id)) : ""].filter(Boolean).join("\n\n");
+}
+function orderForm(o) {
+  const d = o || {name: "", phone: "+998 ", groom: "", bride: "", event_date: "", venue: "", package: SHOP.packages[0]?.name || "", note: "", gift: false, price: digits(SHOP.packages[0]?.price), admin_note: ""}, i = (id, v, a) => el("input", {id, value: v, ...a});
+  const f = {name: i("o1", d.name, {maxlength: 80}), phone: i("o2", d.phone, {type: "tel", maxlength: 24}), groom: i("o3", d.groom, {maxlength: 40}), bride: i("o4", d.bride, {maxlength: 40}), date: i("o5", d.event_date || "", {type: "date"}), venue: i("o6", d.venue, {maxlength: 160}), price: i("o7", d.price || "", {inputmode: "numeric", placeholder: "Masalan: 200 000"}), an: el("textarea", {id: "o8", maxlength: 500}, d.admin_note)};
+  const gf = el("input", {type: "checkbox", checked: !!d.gift});
+  const names = SHOP.packages.map(p => p.name); if (d.package && !names.includes(d.package)) names.push(d.package);
+  const pk = el("select", {id: "o9"}, el("option", {value: ""}, "Tanlanmagan"), names.map(n => el("option", {value: n}, n))); pk.value = d.package; pk.onchange = () => { const p = SHOP.packages.find(x => x.name === pk.value); if (p && digits(p.price)) f.price.value = digits(p.price); };
+  const err = el("div", {class: "err"}), save = el("button", {class: "btn gold", type: "submit", form: "oform"}, "Saqlash"), L = (id, t, x) => el("div", null, el("label", {for: id}, t), x);
+  const pays = o ? PAYS.filter(p => p.order_id === o.id) : [];
+  const form = el("form", {id: "oform", novalidate: true}, el("div", {class: "sec"}, el("h4", null, "Mijoz"), el("div", {class: "grid2"}, L("o1", "Ismi", f.name), L("o2", "Telefoni", f.phone))),
+    el("div", {class: "sec"}, el("h4", null, "To'y"), el("div", {class: "grid2"}, L("o3", "Kuyov", f.groom), L("o4", "Kelin", f.bride), L("o5", "Sana", f.date), L("o6", "To'yxona", f.venue))),
+    el("div", {class: "sec"}, el("h4", null, "Narx"), el("div", {class: "grid2"}, L("o9", "Paket", pk), L("o7", "Narxi (so'm)", f.price)), el("label", {class: "toggle"}, gf, "Toyona sahifasi kerak"), L("o8", "O'zingiz uchun eslatma", f.an)),
+    pays.length ? el("div", {class: "sec"}, el("h4", null, "To'lovlar"), el("table", null, el("tbody", null, pays.map(p => el("tr", null, el("td", null, p.paid_on.split("-").reverse().join(".")), el("td", {class: "num"}, som(p.amount)), el("td", {class: "num"}, el("button", {type: "button", class: "btn danger sm", onclick: async () => { if (!confirm(som(p.amount) + " to'lov yozuvi o'chirilsinmi?")) return; const {error} = await sb.from("tk_payments").delete().eq("id", p.id); if (error) { err.textContent = error.message; return; } close(); toast("O'chirildi"); load(); }}, "✕"))))))) : null, err);
+  const del = o ? el("button", {class: "btn danger", type: "button", onclick: async () => { if (!confirm(o.name + " buyurtmasi va uning to'lov yozuvlari butunlay o'chadi. Daromad hisobi ham kamayadi. Davom etasizmi?")) return; const {error} = await sb.from("tk_orders").delete().eq("id", o.id); if (error) { err.textContent = error.message; return; } close(); toast("O'chirildi"); load(); }}, "O'chirish") : el("span");
+  const close = openPanel(o ? "Buyurtma: " + o.name : "Yangi buyurtma", form, [del, save]);
+  form.addEventListener("submit", async e => { e.preventDefault(); err.textContent = "";
+    const row = {name: f.name.value.trim(), phone: f.phone.value.trim(), groom: f.groom.value.trim(), bride: f.bride.value.trim(), event_date: f.date.value || null, venue: f.venue.value.trim(), package: pk.value, price: digits(f.price.value), gift: gf.checked, admin_note: f.an.value.trim()};
+    if (row.name.length < 2) { err.textContent = "Mijoz ismini yozing."; return; } if (row.phone.replace(/\D/g, "").length < 9) { err.textContent = "Telefon raqamini to'liq yozing."; return; }
+    save.disabled = true; const {error} = o ? await sb.from("tk_orders").update(row).eq("id", o.id) : await sb.from("tk_orders").insert({...row, status: "boglandi"}); save.disabled = false;
+    if (error) { err.textContent = error.message; return; } close(); toast("Saqlandi"); load(); });
+}
+function payForm(o) {
+  const left = Math.max(0, o.price - paidOf(o)), am = el("input", {id: "p1", inputmode: "numeric", value: left || ""}), dt = el("input", {id: "p2", type: "date", value: today()}), err = el("div", {class: "err"}), save = el("button", {class: "btn gold", type: "submit", form: "pform"}, "To'lovni yozish");
+  const form = el("form", {id: "pform", novalidate: true}, el("div", {class: "sec"}, el("p", null, o.price ? "Narxi " + som(o.price) + ", qoldi " + som(left) + "." : "Bu buyurtmaga narx qo'yilmagan."), el("div", {class: "grid2"}, el("div", null, el("label", {for: "p1"}, "Olingan pul (so'm)"), am), el("div", null, el("label", {for: "p2"}, "Sana"), dt)), el("div", {class: "hint"}, "Pul haqiqatan tushganini tekshirib, keyin yozing.")), err);
+  const close = openPanel("To'lov: " + o.name, form, [el("span"), save]);
+  form.addEventListener("submit", async e => { e.preventDefault(); const a = digits(am.value); if (!a) { err.textContent = "Summani yozing."; return; } save.disabled = true;
+    const {error} = await sb.from("tk_payments").insert({order_id: o.id, amount: a, paid_on: dt.value || today()}); if (error) { save.disabled = false; err.textContent = error.message; return; }
+    let t = "To'lov yozildi"; if (o.wedding_id && o.price && paidOf(o) + a >= o.price) { const r = await sb.from("tk_weddings").update({preview: false}).eq("id", o.wedding_id); t = r.error ? "To'lov yozildi, «Namuna» yozuvini qo'lda oling" : "To'liq to'landi, «Namuna» yozuvi olindi"; }
+    close(); toast(t); load(); });
+}
+function drawMoney() {
+  const m = today().slice(0, 7), sum = a => a.reduce((s, p) => s + p.amount, 0), act = ORDERS.filter(o => o.status !== "bekor"), debt = act.reduce((s, o) => s + Math.max(0, o.price - paidOf(o)), 0), by = {};
+  for (const p of PAYS) (by[p.paid_on.slice(0, 7)] ||= []).push(p);
+  const stat = (v, t) => el("div", {class: "stat"}, el("b", null, v), el("span", null, t)), mn = k => MONTHS[+k.slice(5) - 1] + " " + k.slice(0, 4);
+  const csv = () => { const esc = v => `"${String(v ?? "").replace(/^([=+@-])/, "'$1").replace(/"/g, '""')}"`, L = [["Sana", "Mijoz", "Telefon", "Juftlik", "Paket", "Summa"], ...PAYS.map(p => { const o = ORDERS.find(x => x.id === p.order_id) || {phone: ""}; return [p.paid_on, o.name, o.phone, o.id ? pair(o) : "", o.package, p.amount]; })].map(r => r.map(esc).join(";")); el("a", {href: URL.createObjectURL(new Blob(["\ufeff" + L.join("\n")], {type: "text/csv"})), download: "tolovlar.csv"}).click(); };
+  $("money").replaceChildren(el("div", {class: "stats"}, stat(som(sum(by[m] || [])), "Shu oy tushgan"), stat(som(sum(PAYS)), "Jami tushgan"), stat(som(debt), "Mijozlar to'lashi kerak"), stat(act.length, "Buyurtmalar")),
+    PAYS.length ? el("div", {class: "sec"}, el("h4", null, "Oylar bo'yicha"), el("table", null, el("tbody", null, Object.keys(by).sort().reverse().slice(0, 12).map(k => el("tr", null, el("td", null, mn(k)), el("td", {class: "num"}, by[k].length + " ta to'lov"), el("td", {class: "num"}, el("b", null, som(sum(by[k]))))))))) : el("div", {class: "empty"}, "To'lovlar shu yerda yig'iladi. Buyurtmadagi «+ To'lov» tugmasi bilan yozing."),
+    PAYS.length ? el("div", {class: "sec"}, el("h4", null, "Oxirgi to'lovlar"), el("div", {class: "tw"}, el("table", null, el("tbody", null, PAYS.slice(0, 50).map(p => el("tr", null, el("td", null, p.paid_on.split("-").reverse().join(".")), el("td", null, ORDERS.find(o => o.id === p.order_id)?.name || "—"), el("td", {class: "num"}, som(p.amount))))))), el("button", {class: "btn ghost sm", style: "margin-top:12px", onclick: csv}, "Excel uchun yuklab olish (CSV)")) : "");
+}
+function drawSettings() {
+  const i = (id, v, a) => el("input", {id, value: v || "", ...a}), tg = i("s1", SHOP.telegram, {placeholder: "username"}), ph = i("s2", SHOP.phone, {type: "tel", placeholder: "+998 90 123 45 67"}), ig = i("s3", SHOP.instagram, {placeholder: "username"}), op = el("input", {type: "checkbox", checked: SHOP.open !== false}), cr = el("input", {type: "checkbox", checked: SHOP.credit !== false}), pt = el("textarea", {id: "s4", maxlength: 500, placeholder: "Masalan: to'lovni qanday va qayerga qilish kerakligi"}, PAYTEXT), box = el("div"), err = el("div", {class: "err"}), link = SITE + "buyurtma/";
+  let P = (SHOP.packages || []).map(p => ({name: p.name, price: p.price, gift: !!p.gift, items: [...(p.items || [])]}));
+  const drawP = () => box.replaceChildren(...P.map((p, n) => { const a = i("pn" + n, p.name, {maxlength: 60}), b = i("pp" + n, p.price ? som(digits(p.price)).replace(" so'm", "") : "", {inputmode: "numeric", placeholder: "Bo'sh qolsa: kelishiladi"}), c = el("textarea", {id: "pi" + n, rows: 4}, p.items.join("\n")), gc = el("input", {type: "checkbox", checked: p.gift}); gc.onchange = () => p.gift = gc.checked; a.oninput = () => p.name = a.value; b.oninput = () => p.price = b.value; c.oninput = () => p.items = c.value.split("\n");
+    return el("div", {class: "pk"}, el("div", {class: "grid2"}, el("div", null, el("label", {for: "pn" + n}, "Paket nomi"), a), el("div", null, el("label", {for: "pp" + n}, "Narxi (so'm)"), b)), el("label", {for: "pi" + n}, "Nimalar kiradi (har qatorda bittadan)"), c, el("label", {class: "toggle"}, gc, "Toyona sahifasi shu paketga kiradi"), el("button", {type: "button", class: "btn danger sm", style: "margin-top:8px", onclick: () => { P.splice(n, 1); drawP(); }}, "Paketni olib tashlash")); }), P.length < 4 ? el("button", {type: "button", class: "btn ghost sm", style: "margin-top:12px", onclick: () => { P.push({name: "", price: "", gift: false, items: []}); drawP(); }}, "+ Paket qo'shish") : ""); drawP();
+  const save = el("button", {class: "btn gold", style: "margin-top:16px;width:100%", onclick: async () => { err.textContent = "";
+    const pk = P.map(p => ({name: p.name.trim(), price: digits(p.price) ? String(digits(p.price)) : "", gift: !!p.gift, items: p.items.map(x => x.trim()).filter(Boolean).slice(0, 12)})).filter(p => p.name); if (new Set(pk.map(p => p.name)).size !== pk.length) { err.textContent = "Paket nomlari bir xil bo'lmasin."; return; }
+    const user = v => v.trim().replace(/^https?:\/\/(www\.)?(t\.me|instagram\.com)\//, "").replace(/^@/, "").replace(/[/?].*$/, ""), v = {telegram: user(tg.value), phone: ph.value.trim(), instagram: user(ig.value), open: op.checked, credit: cr.checked, packages: pk}; save.disabled = true;
+    const {error} = await sb.from("tk_settings").upsert([{key: "shop", is_public: true, value: v, updated_at: new Date().toISOString()}, {key: "pay", is_public: false, value: {text: pt.value.trim()}, updated_at: new Date().toISOString()}]); save.disabled = false; if (error) { err.textContent = error.message; return; }
+    SHOP = v; PAYTEXT = pt.value.trim(); drawSettings(); toast("Sozlamalar saqlandi"); }}, "Sozlamalarni saqlash");
+  $("sett").replaceChildren(el("div", {class: "sec", style: "margin-top:0"}, el("h4", null, "Reklama uchun havola"), el("div", {class: "link", style: "margin-top:10px"}, el("code", null, link), el("button", {class: "btn ghost sm", onclick: () => copy(link)}, "Nusxa"), el("a", {class: "btn ghost sm", href: link, target: "_blank", rel: "noopener"}, "Ochish")), el("label", {class: "toggle"}, op, "Buyurtma qabul qilinyapti")),
+    el("div", {class: "sec"}, el("h4", null, "Aloqa (mijozlarga ko'rinadi)"), el("label", {for: "s1"}, "Telegram"), tg, el("label", {for: "s2"}, "Telefon"), ph, el("label", {for: "s3"}, "Instagram"), ig),
+    el("div", {class: "sec"}, el("h4", null, "Paketlar va narxlar"), box),
+    el("div", {class: "sec"}, el("h4", null, "To'lov matni (faqat sizda)"), el("div", {class: "hint"}, "«Xabar nusxasi» oxiriga qo'shiladi. Saytda chiqmaydi."), el("label", {for: "s4"}, "Matn"), pt),
+    el("div", {class: "sec"}, el("h4", null, "Bepul reklama"), el("label", {class: "toggle"}, cr, "Mehmon javob yuborgach, «O'zingizga ham shunday taklifnoma» havolasi chiqsin")), save, err);
+}
+
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") { $("app").hidden = true; $("login").hidden = false; } });
+boot();
+}
+</script>
+</body>
+</html>
