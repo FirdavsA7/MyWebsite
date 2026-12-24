@@ -310,12 +310,12 @@ function photoPlaceholder(i, w) {
   });
 }
 function buildFrames(w) {
-  const X = HALL.open ? 5 : 7.5, Y = HALL.open ? 2.15 : 3;
+  const P = !!HALL.pano, O = HALL.open || P, X = P ? HALL.pano.fx : HALL.open ? 5 : 7.5, Y = O ? 2.15 : 3;
   const spots = [-7, -13, -19].flatMap(z => [[-X, z], [X, z]]);
   const loader = new THREE.TextureLoader(); loader.setCrossOrigin("anonymous");
   spots.forEach((s, i) => {
-    const g = new THREE.Group(); g.position.set(s[0], Y, s[1]); g.rotation.y = (s[0] < 0 ? 1 : -1) * (HALL.open ? 1.12 : Math.PI / 2); world.add(g);
-    if (HALL.open) for (const sx of [-.85, .85]) { mesh(new THREE.CylinderGeometry(.03, .03, 1, 8), matGold, sx, -1.7, 0, g); mesh(new THREE.CylinderGeometry(.2, .22, .04, 20), matGold, sx, -2.12, 0, g); }
+    const g = new THREE.Group(); g.position.set(s[0], Y, P ? HALL.pano.fz[i >> 1] : s[1]); if (P) g.scale.setScalar(HALL.pano.fs), g.position.y = 2.15 * HALL.pano.fs; g.rotation.y = (s[0] < 0 ? 1 : -1) * (O ? 1.12 : Math.PI / 2); world.add(g);
+    if (O) for (const sx of [-.85, .85]) { mesh(new THREE.CylinderGeometry(.03, .03, 1, 8), matGold, sx, -1.7, 0, g); mesh(new THREE.CylinderGeometry(.2, .22, .04, 20), matGold, sx, -2.12, 0, g); }
     mesh(new THREE.BoxGeometry(2.3, 2.95, .12), matGold, 0, 0, 0, g);
     mesh(new THREE.BoxGeometry(2.05, 2.7, .13), matWhite, 0, 0, 0, g);
     const mat = new THREE.MeshBasicMaterial({map: photoPlaceholder(i, w)});
@@ -398,13 +398,15 @@ function signTex(title, sub) {
 }
 function buildWorld(w) {
   // osma banner
+  if (!HALL.pano) {
   const ban = new THREE.Group(); ban.position.set(0, HALL.signY || 4.75, -3.2); world.add(ban); sign = ban;
   mesh(new THREE.PlaneGeometry(4.3, 1.5), new THREE.MeshBasicMaterial({map: signBoard(w), transparent: true, toneMapped: false, side: THREE.DoubleSide, fog: false}), 0, 0, 0, ban);
   for (const sx of [-1.7, 1.7]) mesh(new THREE.CylinderGeometry(.012, .012, HALL.rope || 4, 6), matGold, sx, .72 + (HALL.rope || 4) / 2, 0, ban);
+  } else sign = null;
   buildFrames(w);
-  easel(2.9, -22, -.55, calendarTex(w));
+  easel(HALL.pano ? 3.3 : 2.9, HALL.pano ? HALL.pano.tz : -22, -.55, calendarTex(w));
   // manzil pini
-  pin = new THREE.Group(); pin.position.set(-2.7, 0, -27.5); world.add(pin);
+  pin = new THREE.Group(); pin.position.set(HALL.pano ? -3.3 : -2.7, 0, HALL.pano ? HALL.pano.tz : -27.5); world.add(pin);
   const red = M("#d8454f", {roughness: .35, metalness: .1});
   const ph = new THREE.Group(); pin.add(ph); ph.position.y = 1.9;
   mesh(new THREE.SphereGeometry(.42, 24, 18), red, 0, .3, 0, ph);
@@ -414,7 +416,8 @@ function buildWorld(w) {
   ring.rotation.x = -Math.PI / 2;
   pin.userData = {ph, ring};
   const vs = mesh(new THREE.PlaneGeometry(1.8, .9), new THREE.MeshBasicMaterial({map: signTex("Manzil", w.venue_name || "To'yxona")}), 0, 3.25, 0, pin);
-  if (HALL.nameY !== 0) mesh(new THREE.PlaneGeometry(4.4, 1.1), new THREE.MeshBasicMaterial({map: nameTex(w, 120), transparent: true, depthWrite: false, fog: false, toneMapped: false}), 0, HALL.nameY || 4.35, HALL.nameZ || -35.9);
+  if (HALL.pano) mesh(new THREE.PlaneGeometry(5.6, 1.4), new THREE.MeshBasicMaterial({map: nameTex(w, 120), transparent: true, depthWrite: false, fog: false, toneMapped: false}), 0, HALL.pano.name, HALL.pano.couple - 1);
+  else if (HALL.nameY !== 0) mesh(new THREE.PlaneGeometry(4.4, 1.1), new THREE.MeshBasicMaterial({map: nameTex(w, 120), transparent: true, depthWrite: false, fog: false, toneMapped: false}), 0, HALL.nameY || 4.35, HALL.nameZ || -35.9);
 
   hotspots = [
     {id: "salom", x: 0, z: -1, card: cardWelcome},
@@ -422,10 +425,25 @@ function buildWorld(w) {
     {id: "sana", x: .4, z: -22, card: cardDate},
     {id: "manzil", x: -.6, z: -27.5, card: cardPlace},
     {id: "javob", x: 1.9, z: -31.8, card: cardRsvp}
-  ].filter(Boolean);
+  ].filter(Boolean); hotspots.forEach(h => { h.z = pz(h.z); });
   $("dots").replaceChildren(...hotspots.map(() => el("i")));
 }
 /* ---------- dizaynni qo'yish / almashtirish ---------- */
+const PANO = {}; let ZMIN = -33;
+const pz = z => HALL.pano ? 4 + (z - 4) * HALL.pano.k : z; // panoramali zal kaltaroq
+function loadPano(id) {
+  const h = TK_HALLS.get(id); if (!h.pano || PANO[h.id]) return Promise.resolve();
+  return new Promise(res => { const t = setTimeout(res, 20000); new THREE.TextureLoader().load(h.pano.src, x => { x.minFilter = x.magFilter = THREE.LinearFilter; x.generateMipmaps = false; PANO[h.id] = x; clearTimeout(t); res(); }, undefined, () => { clearTimeout(t); res(); }); });
+}
+// 360° surat zal qutisiga proyeksiya qilinadi: yurganda chuqurlik seziladi
+function buildPano(k, h) {
+  const p = h.pano, map = PANO[h.id].clone(); map.needsUpdate = true;
+  const mat = new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, uniforms: {map: {value: map}, c: {value: new THREE.Vector3(0, p.eye, p.z)}},
+    vertexShader: "varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}",
+    fragmentShader: "uniform sampler2D map;uniform vec3 c;varying vec3 w;void main(){vec3 d=normalize(w-c);gl_FragColor=vec4(texture2D(map,vec2(atan(d.x,-d.z)/6.2831853+.5,asin(clamp(d.y,-1.,1.))/3.14159265+.5)).rgb,1.);}"});
+  const L = p.back - p.front, b = k.mesh(new THREE.BoxGeometry(p.wall * 2, p.top, L), mat, 0, p.top / 2, (p.back + p.front) / 2); b.renderOrder = -10;
+  const f = k.mesh(new THREE.PlaneGeometry(p.wall * 2, L), new THREE.MeshBasicMaterial({visible: false}), 0, 0, (p.back + p.front) / 2); f.rotation.x = -Math.PI / 2; h.floor = f;
+}
 function setHall(id) {
   HALL = TK_HALLS.get(id); clearWorld();
   const h = HALL, k = TK_HALLS.kit(world, anim);
@@ -434,7 +452,11 @@ function setHall(id) {
   sun.color = lin(h.sun[0]); sun.intensity = h.sun[1]; sun.position.set(...(h.sun[2] || [4, 10, 6]));
   petals.material.color = lin(h.petal); petals.material.size = h.snow ? .12 : .15;
   setEnv(h); if (renderer) renderer.toneMappingExposure = h.exposure || 1;
-  h.build(k); TK_COUPLE(k); k.flush(); floor = h.floor;
+  const real = !!(h.pano && PANO[h.id]); if (h.pano && !real) { HALL = Object.assign(Object.create(h), {pano: null}); }
+  ZMIN = real ? h.pano.min : -33;
+  if (real) { buildPano(k, h); const n = world.children.length; TK_COUPLE(k); k.flush(); const g = new THREE.Group(); world.children.slice(n).forEach(o => g.add(o)); const q = h.pano.cs; g.scale.setScalar(q); g.position.set(0, h.pano.stage, h.pano.couple + 35.4 * q); world.add(g); }
+  else { h.build(k); TK_COUPLE(k); k.flush(); }
+  floor = h.floor;
   world.traverse(o => { if (o.material && o.material.isMeshStandardMaterial) o.material.envMapIntensity = o.material.metalness > .5 ? 1 : .38; });
   buildWorld(W);
   if (!renderer) $("c").style.background = `linear-gradient(${h.bg}, ${h.accent})`;
@@ -590,7 +612,7 @@ canvas.addEventListener("pointerup", e => {
 $("next").onclick = () => {
   hideHint();
   const z = peng.position.z;
-  const nxt = hotspots.find(h => h.z < z - 1.5) || hotspots[0];
+  const nxt = hotspots.find(h => h.z < z - (HALL.pano ? .4 : 1.5)) || hotspots[0];
   target = new THREE.Vector3(nxt.x, 0, nxt.z);
 };
 function hideHint() { $("hint").classList.add("gone"); }
@@ -618,7 +640,7 @@ let DESIGN = "klassik";
 function flip(n) {
   const L = TK_HALLS.list, i = L.findIndex(h => h.id === HALL.id); DESIGN = L[(i + n + L.length) % L.length].id;
   $("veil").classList.add("on");
-  setTimeout(() => { setHall(DESIGN); try { const u = new URL(location.href); u.searchParams.delete("d"); u.hash = "d-" + DESIGN; history.replaceState(null, "", u); } catch (e) {} setTimeout(() => $("veil").classList.remove("on"), 60); }, 280);
+  setTimeout(async () => { await loadPano(DESIGN); setHall(DESIGN); try { const u = new URL(location.href); u.searchParams.delete("d"); u.hash = "d-" + DESIGN; history.replaceState(null, "", u); } catch (e) {} setTimeout(() => $("veil").classList.remove("on"), 60); }, 280);
 }
 $("dzPrev").onclick = () => flip(-1); $("dzNext").onclick = () => flip(1);
 
@@ -639,7 +661,7 @@ function step() {
   if (started && mag > .05) {
     const sp = 2.6 * mag; const nx = mx / Math.hypot(mx, mz), nz = mz / Math.hypot(mx, mz);
     peng.position.x = THREE.MathUtils.clamp(peng.position.x + nx * sp * dt, -4.6, 4.6);
-    peng.position.z = THREE.MathUtils.clamp(peng.position.z + nz * sp * dt, -33, 4);
+    peng.position.z = THREE.MathUtils.clamp(peng.position.z + nz * sp * dt, ZMIN, 4);
     const ang = Math.atan2(nx, nz); let da = ang - peng.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); peng.rotation.y += da * Math.min(1, dt * 10);
     }
   // sfera: suzish, pulsatsiya, halqalar, uchqun izi
@@ -659,7 +681,7 @@ function step() {
   // 360° kamera: sfera atrofida aylanadi
   const dist = (innerWidth < innerHeight ? 7.4 : 6.2) * (1 - .4 * Math.abs(sy));
   const want = new THREE.Vector3(peng.position.x * (Math.abs(sy) < .3 ? .6 : 1) + sy * dist, camH, peng.position.z + cy * dist);
-  want.x = THREE.MathUtils.clamp(want.x, -5.6, 5.6); want.z = THREE.MathUtils.clamp(want.z, -36.4, 9);
+  want.x = THREE.MathUtils.clamp(want.x, -5.6, 5.6); want.z = THREE.MathUtils.clamp(want.z, HALL.pano ? -.5 : -36.4, 9);
   camPos.lerp(want, Math.min(1, dt * 3)); camera.position.copy(camPos);
   look.lerp(new THREE.Vector3(peng.position.x - sy * 3, 1.3, peng.position.z - cy * 3), Math.min(1, dt * 4)); camera.lookAt(look);
   // pin, qandillar, gulbarglar
@@ -712,7 +734,7 @@ function step() {
   if (!pick && W.preview) { $("cta").hidden = false; $("cta").className = "wait"; $("cta").removeAttribute("href"); $("cta").textContent = "Namuna ko'rinishi"; }
   else if (!pick && DEMOMODE) { $("cta").hidden = false; $("cta").textContent = "O'zimga buyurtma berish"; }
   $("enter").textContent = "Zal tayyorlanmoqda…"; await new Promise(r => setTimeout(r, 30));
-  setHall(DESIGN); requestAnimationFrame(step);
+  await loadPano(DESIGN); setHall(DESIGN); requestAnimationFrame(step);
   $("enter").textContent = "Taklifnomani ochish";
   $("enter").disabled = false;
   $("enter").onclick = () => {

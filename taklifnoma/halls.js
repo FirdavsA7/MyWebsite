@@ -218,7 +218,7 @@ add({id: "klassik", sign: ["#3a1d3c", "#fff1f7", "#e8c27a"], name: "Binafsha oqs
   }});
 
 /* 2 ---------------------------------------------------------------- */
-add({id: "oqsaroy", exposure: .84, name: "Oq saroy", desc: "Yo'lli ustunlar, gumbazsimon shift, billur qandil", bg: "#f3ece0", fog: [30, 80],
+add({id: "oqsaroy", pano: {src: "panorama/oqsaroy.jpg", eye: 3, z: 4, wall: 11, top: 13, front: -14, back: 13, k: .28, min: -6.4, fx: 4.7, fz: [0, -3.6, -7.2], fs: .9, tz: -9, cs: 1.35, couple: -11.6, stage: .5, name: 6.3}, exposure: .84, name: "Oq saroy", desc: "Yo'lli ustunlar, gumbazsimon shift, billur qandil", bg: "#f3ece0", fog: [30, 80],
   hemi: ["#fffaf0", "#cbb89a", .62], sun: ["#fff1d8", .55], env: ["#fffaf2", "#c9b594", "#ffe3b0"], text: {fill: "#9a6f2c", glow: "", sub: "#7a5a28"}, petal: "#fbe9e2", accent: "#b8924a",
   build(k) {
     const {PI} = k, gold = k.M("#d4aa58", {metalness: .9, roughness: .28}), white = k.M("#fbf6ec", {roughness: .5}), F = ["#ffffff", "#fff5ea", "#fbe3d6", "#f6d3c6"];
@@ -426,7 +426,7 @@ add({id: "bog", sign: ["#fffdf8", "#b03a6a", "#c9a259"], nameY: 7.3, rope: .1, s
   }});
 
 /* 8 ---------------------------------------------------------------- */
-add({id: "sohil", sign: ["#fffaf2", "#c2552c", "#d9a66a"], signY: 3.45, rope: 1.2, exposure: .9, name: "Dengiz sohili", desc: "Oq ipak chodir, palmalar va quyosh botishi", bg: "#f5b98a", fog: [45, 130], open: 1,
+add({id: "sohil", pano: {src: "panorama/sohil.jpg", eye: 3.3, z: 4, wall: 11, top: 13, front: -8, back: 13, k: .17, min: -2.4, fx: 3.5, fz: [1.4, -.6, -2.6], fs: .6, tz: -4.2, cs: 1.1, couple: -5.9, stage: 1.35, name: 6.1}, sign: ["#fffaf2", "#c2552c", "#d9a66a"], signY: 3.45, rope: 1.2, exposure: .9, name: "Dengiz sohili", desc: "Oq ipak chodir, palmalar va quyosh botishi", bg: "#f5b98a", fog: [45, 130], open: 1,
   hemi: ["#ffe6d2", "#b98a66", .75], sun: ["#ffc48a", 1.05, [-3, 4, -14]], env: ["#ffe0c8", "#c98a68", "#ffc07a"], text: {fill: "#ffffff", glow: "#d0552c", sub: "#fff0d8"}, petal: "#fff3ea", accent: "#e08a5a",
   build(k) {
     const {PI} = k, wood = k.M("#c9a27a", {roughness: .9}), F = ["#ffffff", "#ffb08a", "#ff7f6a", "#ffe3c8", "#ffd27a"];
@@ -773,7 +773,7 @@ add({id: "koinot", sign: ["#120f30", "#ffffff", "#9f8aff"], nameY: 7.25, nameZ: 
   }});
 
 /* 20 --------------------------------------------------------------- */
-add({id: "bulut", sign: ["#fffaf6", "#a8607a", "#e0b068"], nameY: 0, rope: .1, signY: 4.4, exposure: .9, name: "Bulutlar ustida", desc: "Osmondagi marmar yo'lak, uchar orollar va oltin darvoza", bg: "#ffd9d0", fog: [40, 130], open: 1,
+add({id: "bulut", pano: {src: "panorama/bulut.jpg", eye: 3.3, z: 4, wall: 11, top: 13, front: -8, back: 13, k: .17, min: -2.4, fx: 3.5, fz: [1.4, -.6, -2.6], fs: .6, tz: -4.2, cs: 1.1, couple: -5.4, stage: .95, name: 6.4}, sign: ["#fffaf6", "#a8607a", "#e0b068"], nameY: 0, rope: .1, signY: 4.4, exposure: .9, name: "Bulutlar ustida", desc: "Osmondagi marmar yo'lak, uchar orollar va oltin darvoza", bg: "#ffd9d0", fog: [40, 130], open: 1,
   hemi: ["#fff4f2", "#e0b8c8", .8], sun: ["#ffdcb0", .95, [-7, 7, -9]], env: ["#fff0ee", "#e6bccb", "#ffdca4"], text: {fill: "#a8607a", glow: "", sub: "#a87a4a"}, petal: "#ffffff", accent: "#f0a8a8",
   build(k) {
     const gold = k.M("#e0b068", {metalness: .9, roughness: .24}), white = k.M("#fffaf6", {roughness: .4}), F = ["#ffffff", "#ffd6dc", "#ffe9d0", "#ffb8c6"];
