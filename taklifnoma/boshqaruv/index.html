@@ -172,7 +172,11 @@ nav button b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;b
     </section>
     <section data-tab="zallar" hidden>
       <p class="hint" style="margin:0 0 16px;font-size:14px">Mijozlar zallar rasmini buyurtma sahifasida ko'radi. Zalni faqat siz tanlaysiz: mijoz aytganida shu zalda taklifnoma oching.</p>
+      <h3 style="font-size:26px;margin:0 0 14px">3D zallar</h3>
       <div class="halls" id="halls"></div>
+      <h3 id="plxh" style="font-size:26px;margin:40px 0 6px">Parallaks taklifnomalar</h3>
+      <p class="hint" style="margin:0 0 16px;font-size:14px">Mehmon pastga surgani sari manzara qatlam-qatlam ochiladi.</p>
+      <div class="halls" id="plx"></div>
     </section>
     <section data-tab="hisob" hidden><div id="money"></div></section>
     <section data-tab="sozlamalar" hidden><div id="sett" style="max-width:640px"></div></section>
@@ -184,6 +188,7 @@ nav button b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;b
 <script src="../lib/supabase.js"></script>
 <script src="../config.js"></script>
 <script src="../halls.js"></script>
+<script src="../parallaks/royxat.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -212,6 +217,7 @@ function slugify(s) {
   const map = {"а":"a","б":"b","в":"v","г":"g","ғ":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","қ":"q","л":"l","м":"m","н":"n","о":"o","ў":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ҳ":"h","ц":"s","ч":"ch","ш":"sh","ъ":"","ь":"","э":"e","ю":"yu","я":"ya","ы":"i"};
   return s.toLowerCase().split("").map(c => map[c] ?? c).join("").replace(/[`'ʻʼ‘’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 }
+const DIZAYN = [...TK_HALLS.list, ...TK_PLX.list], dzGet = id => TK_PLX.get(id) || TK_HALLS.get(id), isPlx = id => !!TK_PLX.get(id);
 const SITE = location.origin + location.pathname.replace(/\/boshqaruv\/?(index\.html)?$/, "/");
 const linkFor = (slug, guest) => SITE + "?t=" + encodeURIComponent(slug) + (guest ? "&m=" + encodeURIComponent(guest) : "");
 
@@ -288,7 +294,7 @@ function render() {
         el("span", {class: "pill" + (w.published ? "" : " off")}, w.published ? "Ochiq" : "Yashirin"),
         w.preview ? el("span", {class: "pill", style: "background:#fbe3e1;color:#a3342f"}, "To'lov kutilmoqda") : null,
         past ? el("span", {class: "pill off"}, "O'tgan") : null,
-        el("span", {class: "pill"}, TK_HALLS.get(w.theme).name),
+        el("span", {class: "pill"}, (isPlx(w.theme) ? "Parallaks: " : "") + dzGet(w.theme).name),
         el("span", {class: "pill"}, (w.photos || []).length + " rasm"),
         el("span", {class: "pill"}, c.n + " javob · " + c.guests + " mehmon")),
       (w.photos || []).length ? el("div", {class: "thumbs"}, w.photos.slice(0, 6).map(u => el("img", {src: u, alt: "", loading: "lazy"}))) : null,
@@ -381,9 +387,9 @@ function editor(w, zal, ord) {
   });
 
   // dizayn
-  d.theme = TK_HALLS.get(d.theme).id;
-  const dzBtns = TK_HALLS.list.map((h, i) => {
-    const b = el("button", {type: "button", class: d.theme === h.id ? "on" : "", "aria-pressed": String(d.theme === h.id)}, el("img", {src: "../dizaynlar/rasm/" + h.id + ".jpg", alt: "", loading: "lazy"}), el("span", null, (i + 1) + ". " + h.name));
+  d.theme = dzGet(d.theme).id;
+  const nh = TK_HALLS.list.length, dzBtns = DIZAYN.map((h, i) => {
+    const b = el("button", {type: "button", class: d.theme === h.id ? "on" : "", "aria-pressed": String(d.theme === h.id)}, el("img", {src: "../dizaynlar/rasm/" + h.id + ".jpg", alt: "", loading: "lazy"}), el("span", null, (i < nh ? i + 1 : i - nh + 1) + ". " + h.name));
     b.onclick = () => { d.theme = h.id; dzBtns.forEach(x => { x.className = x === b ? "on" : ""; x.setAttribute("aria-pressed", String(x === b)); }); };
     return b;
   });
@@ -454,7 +460,7 @@ function editor(w, zal, ord) {
       el("label", {for: "fs"}, "Havola nomi"), f.slug,
       el("div", {class: "hint"}, "Faqat lotin harflari, raqam va chiziqcha. Ismlardan o'zi tuziladi."),
       el("label", null, "Taklif kim tomonidan?"), el("div", {class: "seg"}, sideBtns)),
-    el("div", {class: "sec"}, el("h4", null, "Zal dizayni (" + TK_HALLS.list.length + " ta)"), el("div", {class: "hint"}, "Zalni faqat siz tanlaysiz. Mehmonlarga tanlangan zalning o'zi ochiladi."), el("div", {class: "dzs"}, dzBtns)),
+    el("div", {class: "sec"}, el("h4", null, "Dizayn"), el("div", {class: "hint"}, "Bittasini tanlang: 3D zal yoki parallaks. Mehmonga tanlangan dizaynning o'zi ochiladi."), el("label", null, "3D zallar (" + nh + " ta)"), el("div", {class: "dzs"}, dzBtns.slice(0, nh)), el("label", {style: "margin-top:20px"}, "Parallaks taklifnomalar (" + TK_PLX.list.length + " ta)"), el("div", {class: "dzs"}, dzBtns.slice(nh))),
     el("div", {class: "sec"}, el("h4", null, "Sana va manzil"),
       el("div", {class: "grid2"},
         el("div", null, el("label", {for: "fd"}, "Sana"), f.date),
@@ -464,7 +470,7 @@ function editor(w, zal, ord) {
       el("label", {for: "fm"}, "Xarita havolasi (ixtiyoriy)"), f.map,
       el("div", {class: "hint"}, "Bo'sh qolsa, to'yxona nomi va manzili bo'yicha Yandex xarita ochiladi.")),
     el("div", {class: "sec"}, el("h4", null, "Rasmlar (6 tagacha)"),
-      el("div", {class: "hint"}, "Rasmlar zal devoridagi ramkalarga tushadi. Tartibni ‹ › bilan o'zgartiring."),
+      el("div", {class: "hint"}, "Rasmlar zalda ramkalarga, parallaksda alohida sahifaga tushadi. Tartibni ‹ › bilan o'zgartiring."),
       photoBox, busy),
     el("div", {class: "sec"}, el("h4", null, "Matn va musiqa"),
       el("label", {for: "fmsg"}, "Taklif matni"), f.msg,
@@ -496,7 +502,7 @@ function editor(w, zal, ord) {
     e.preventDefault(); err.textContent = "";
     const slug = slugify(f.slug.value); f.slug.value = slug;
     if (!f.groom.value.trim() || !f.bride.value.trim()) { err.textContent = "Kelin va kuyov ismini yozing."; return; }
-    if (["boshqaruv", "dizaynlar", "buyurtma", "toyona", "namuna", "lib", "supabase"].includes(slug) && !(d.slug === slug && !isNew)) { err.textContent = "Bu havola nomi saytning o'ziga kerak. Boshqasini yozing."; return; }
+    if (["boshqaruv", "dizaynlar", "buyurtma", "toyona", "parallaks", "namuna", "lib", "supabase"].includes(slug) && !(d.slug === slug && !isNew)) { err.textContent = "Bu havola nomi saytning o'ziga kerak. Boshqasini yozing."; return; }
     if (slug.length < 3) { err.textContent = "Havola nomi kamida 3 ta belgidan iborat bo'lsin."; return; }
     if (!f.date.value || !f.time.value) { err.textContent = "Sana va vaqtni tanlang."; return; }
     const row = {
@@ -568,7 +574,7 @@ async function answers(w) {
 }
 
 /* ---------- bo'limlar ---------- */
-const TABS = [["buyurtmalar", "Buyurtmalar"], ["taklifnomalar", "Taklifnomalar"], ["zallar", "Zallar"], ["hisob", "Hisob"], ["sozlamalar", "Sozlamalar"]];
+const TABS = [["buyurtmalar", "Buyurtmalar"], ["taklifnomalar", "Taklifnomalar"], ["zallar", "Dizaynlar"], ["hisob", "Hisob"], ["sozlamalar", "Sozlamalar"]];
 let GIFTS = [], ORDERS = [], PAYS = [], SHOP = {packages: []}, PAYTEXT = "", OF = "faol", CUR = "buyurtmalar";
 function tab(id) {
   CUR = id; document.querySelectorAll("[data-tab]").forEach(s => s.hidden = s.dataset.tab !== id);
@@ -582,6 +588,9 @@ function drawNav() {
 }
 $("halls").append(...TK_HALLS.list.map((x, i) => el("article", null, el("img", {src: "../dizaynlar/rasm/" + x.id + ".jpg", alt: x.name + " zali", loading: "lazy"}), el("h3", null, (i + 1) + ". " + x.name), el("p", null, x.desc),
   el("a", {class: "btn ghost sm", href: "../#d-" + x.id, target: "_blank", rel: "noopener"}, "Ichiga kirish ↗"), el("button", {class: "btn gold sm", onclick: () => editor(null, x.id)}, "Shu zalda ochish"))));
+
+$("plx").append(...TK_PLX.list.map((x, i) => el("article", null, el("img", {src: "../dizaynlar/rasm/" + x.id + ".jpg", alt: x.name + " parallaks taklifnomasi", loading: "lazy"}), el("h3", null, (i + 1) + ". " + x.name), el("p", null, x.desc),
+  el("a", {class: "btn ghost sm", href: "../parallaks/?d=" + x.id, target: "_blank", rel: "noopener"}, "Ochib ko'rish ↗"), el("button", {class: "btn gold sm", onclick: () => editor(null, x.id)}, "Shu uslubda ochish"))));
 
 /* ---------- pul va buyurtmalar ---------- */
 const som = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
