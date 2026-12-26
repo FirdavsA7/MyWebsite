@@ -214,5 +214,5 @@ function bake(L, i, X, H, dpr, sid) {
   if (!L.sh) return {c, b}; // qog'oz soyasi
   const o = document.createElement("canvas"); o.width = w; o.height = h; const q = o.getContext("2d"); q.shadowColor = "rgba(15,5,20,.42)"; q.shadowBlur = .022 * L.sh * px; q.shadowOffsetY = -.003 * px; q.drawImage(c, 0, 0); c.width = c.height = 0; return {c: o, b};
 }
-return {S, bake, k: {seed: v => { seed = v; }, rnd, rr, pick, lg, rg, disc, glow, poly, line, at, leaf, petal5, rose, bough, wav, land, lola: tulip}};
+return {S, bake, k: {seed: v => { seed = v; }, rnd, rr, pick, lg, rg, disc, glow, poly, line, at, leaf, petal5, rose, bough, wav, land, girih, ravoq, gumbaz, bough, lola: tulip}};
 })();

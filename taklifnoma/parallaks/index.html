@@ -23,7 +23,7 @@ button,input,textarea{font:inherit;color:inherit}
 #hero h1.long{font-size:clamp(32px,min(10.5vw,8vh),76px)}
 #hero h1 span{display:block}
 #hero h1 i{display:block;font-style:normal;font-size:.42em;line-height:1.25}
-#hero p{font-weight:600;font-size:16px}
+#hero p{font-weight:600;font-size:16px;max-width:200px;margin:0 auto;text-wrap:balance;line-height:1.35}
 #hero .d{margin-top:10px;font-size:18px}
 main{position:relative;z-index:2}
 .first{height:100vh;height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:0 20px calc(env(safe-area-inset-bottom) + 34px)}
@@ -91,7 +91,10 @@ form textarea{min-height:84px;resize:vertical}
 <script src="albom.js"></script>
 <script>
 {
-const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), GUEST = (Q.get("m") || "").trim().slice(0, 40), LOCAL = location.hostname === "localhost";
+const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), LOCAL = location.hostname === "localhost";
+let GUEST = (Q.get("m") || "").trim().slice(0, 40);
+/* taklif matni mehmon ismiga qarab o'zgaradi */
+const line = () => { if (!GUEST) return ""; const L = [`${GUEST}, sizsiz bu kun to'liq bo'lmaydi.`, `${GUEST}, quvonchimizga sherik bo'lishingizni juda istaymiz.`, `${GUEST}, siz biz uchun qadrli insonsiz.`, `${GUEST}, duoyingiz va tabassumingiz bizga eng katta sovg'a.`, `${GUEST}, bu kecha dasturxonimizda siz uchun alohida joy bor.`, `${GUEST}, eng baxtli lahzamizni siz bilan baham ko'ramiz.`]; let h = 7; for (const c of GUEST.toLowerCase()) h = (h * 31 + c.codePointAt(0)) >>> 0; return L[h % L.length]; };
 /* tuzish sahifasi shu sahifani ichki oynada ochib, yozilgan ma'lumotni jonli ko'rsatadi */
 let PV = false; try { PV = Q.get("pv") === "1" && parent !== window && parent.location.origin === location.origin; } catch (e) {}
 const MONTHS = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"], WDAYS = ["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];
@@ -196,7 +199,7 @@ function rsvp(box) {
     const cr = el("p", {hidden: "", style: "margin-top:18px"}, el("a", {href: "../buyurtma/", target: "_blank", rel: "noopener", style: "color:inherit;font-weight:600"}, "O'zingizga ham shunday taklifnoma")); if (SB) SB.from("tk_settings").select("value").eq("key", "shop").maybeSingle().then(({data}) => { if (data && data.value.credit !== false && data.value.open !== false) cr.hidden = false; }, () => {});
     box.replaceChildren(el("h2", null, going ? "Rahmat, kutamiz!" : "Rahmat!"), el("p", null, going ? "Javobingiz kelin-kuyovga yetkazildi. To'yda ko'rishguncha!" : "Javobingiz yetkazildi. Duolaringiz uchun rahmat."), DEMOMODE ? ok("Bu namuna taklifnoma, javob saqlanmadi.") : "", cr); };
   let done = null; try { done = localStorage.getItem("tk_rsvp_" + W.slug); } catch (e) {}
-  box.replaceChildren(el("h2", null, "Kelasizmi?"), done ? ok(done + ", javobingiz qabul qilingan. Xohlasangiz, qayta yuborishingiz mumkin.") : "", f);
+  box.replaceChildren(el("h2", null, GUEST ? GUEST + ", kelasizmi?" : "Kelasizmi?"), done ? ok(done + ", javobingiz qabul qilingan. Xohlasangiz, qayta yuborishingiz mumkin.") : "", f);
 }
 async function copyNum(n, b) { let y = true; try { await navigator.clipboard.writeText(n); } catch (e) { const t = el("textarea", {style: "position:fixed;opacity:0"}); t.value = n; document.body.append(t); t.select(); y = document.execCommand("copy"); t.remove(); } b.textContent = y ? "Nusxalandi" : "Qo'lda yozing"; setTimeout(() => b.textContent = "Nusxa", 2500); }
 /* toyona: pul mehmonning o'z ilovasidan kelin-kuyov kartasiga boradi, sayt orqali o'tmaydi */
@@ -231,26 +234,38 @@ function rest() {
   return [r, gs];
 }
 function album(D, names, m) {
-  const A = TK_ALBOM({el, W, T, D, MONTHS, WDAYS, sec: {cd: () => countdown(D), venue, rest}, photos: W.photos || [], open: u => { $("lbi").src = u; $("lb").showModal(); }, names, guest: GUEST, still, onScroll: f => parts0.push(f)});
+  const A = TK_ALBOM({el, W, T, D, MONTHS, WDAYS, sec: {cd: () => countdown(D), venue, rest}, photos: W.photos || [], open: u => { $("lbi").src = u; $("lb").showModal(); }, names, guest: GUEST, line: line(), still, onScroll: f => parts0.push(f)});
   if (PV && !PV.env) return;
   document.body.append(A.env); m.inert = true; scrollTo(0, 0); document.documentElement.style.overflow = "hidden";
   const go = () => { A.env.classList.add("open"); m.inert = false; document.documentElement.style.overflow = ""; play(); }; A.env.onclick = go;
 }
 let rt; addEventListener("resize", () => { if (!T || (innerWidth === VW && Math.abs(stage.clientHeight - H) < 120)) return; clearTimeout(rt); rt = setTimeout(() => { D = null; build(); }, 200); });
+/* har kirishda mehmonning ismi so'raladi; ismi yozilgan shaxsiy havolada so'ralmaydi */
+function ask() {
+  return new Promise(done => {
+    let old = ""; try { old = localStorage.getItem("tk_mehmon") || ""; } catch (e) {}
+    const i = el("input", {id: "gnm", maxlength: 40, autocomplete: "name", placeholder: "Masalan: Jasur aka"}), e = el("div", {role: "alert"}); i.value = old;
+    const f = el("form", {novalidate: ""}, el("h1", null, W.groom + " va " + W.bride), el("p", null, "sizni to'yiga taklif qilmoqchi"), el("label", {for: "gnm"}, "Ismingiz nima?"), i, e, el("button", {class: "btn w"}, "Taklifnomani ko'rish")), g = el("div", {id: "gate"}, f);
+    f.onsubmit = ev => { ev.preventDefault(); const v = i.value.replace(/\s+/g, " ").trim(); if (v.length < 2) { e.replaceChildren(ok("Ismingizni yozing, taklifnoma shu ismga ochiladi.")); i.focus(); return; } GUEST = v; try { localStorage.setItem("tk_mehmon", v); } catch (x) {} i.blur(); play(); done(); g.classList.add("off"); setTimeout(() => g.remove(), 550); };
+    document.body.append(g); if (matchMedia("(pointer:fine)").matches) i.focus();
+  });
+}
 /* sahifani (qayta) yig'ish */
+function dress() { const st = document.documentElement.style; ["--on", "--paper", "--ink", "--mute", "--btn", "--bt"].forEach((k, i) => st.setProperty(k, T.c[i])); st.setProperty("--df", `"${T.font}",Georgia,serif`); st.setProperty("--gb", T.album ? T.e[1] : TK_SCENES.S[T.id].bg);
+  document.head.append(el("style", null, [["latin", ""], ["cyrillic", ";unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"]].map(([s, u]) => `@font-face{font-family:"${T.font}";font-display:swap;src:url(shrift/${T.font.toLowerCase().replace(/ /g, "-")}-${s}.woff2) format("woff2")${u}}`).join(""))); }
 async function mount(scene) {
   parts0.length = 0; clearInterval(timer); $("m").replaceChildren(); for (const i of ["env", "silk"]) if ($(i)) $(i).remove();
-  const st = document.documentElement.style; ["--on", "--paper", "--ink", "--mute", "--btn", "--bt"].forEach((k, i) => st.setProperty(k, T.c[i])); st.setProperty("--df", `"${T.font}",Georgia,serif`);
+  const st = document.documentElement.style; if (scene) dress();
   SC = T.album ? {bg: T.e[1], part: {"a-olmos": ["barg", "#86b4ea", 16], "a-gortenziya": ["barg", "#93a2f6", 14], "a-qora": ["zar", "#d8b25c", 22], "a-qirra": ["barg", "#cbb0e3", 12]}[T.id]} : TK_SCENES.S[T.id]; st.setProperty("--bg", SC.bg);
   document.body.className = T.shape + (T.album ? " al" : ""); $("m").style.background = "";
-  if (scene) { D = null; document.head.append(el("style", null, [["latin", ""], ["cyrillic", ";unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"]].map(([s, u]) => `@font-face{font-family:"${T.font}";font-display:swap;src:url(shrift/${T.font.toLowerCase().replace(/ /g, "-")}-${s}.woff2) format("woff2")${u}}`).join(""))); }
+  if (scene) D = null;
   hero.hidden = !!T.album; (T.album ? document.body : stage).append(fx); fx.style.cssText = T.album ? "position:fixed;z-index:5;pointer-events:none" : "";
-  pages(); $("m").hidden = false; if (scene) { await new Promise(q => setTimeout(q, 30)); build(); }
+  pages(); if (GUEST && !PV) $("m").lastElementChild.querySelector(".pn,.pw,h1").after(el("button", {type: "button", class: "swap", onclick: () => { const q = new URLSearchParams(location.search); q.delete("m"); location.search = q; }}, "Bu siz emasmisiz? Ismni almashtirish")); $("m").hidden = false; if (scene) { await new Promise(q => setTimeout(q, 30)); build(); }
 }
 function pages() {
   const D = parts(W.event_at), names = W.groom + " va " + W.bride, m = $("m");
-  hero.replaceChildren(el("p", null, "To'yga taklifnoma"), el("h1", {class: Math.max(W.groom.length, W.bride.length) > 8 ? "long" : null}, el("span", null, W.groom), el("i", null, "va"), el("span", null, W.bride)), el("p", {class: "d"}, D.day + "-" + MONTHS[D.m - 1] + ", " + D.y));
-  const greet = sec("greet", el("h2", null, GUEST ? "Hurmatli " + GUEST + "!" : "Assalomu alaykum!"), el("p", null, "Sizni ", el("b", null, W.groom), " va ", el("b", null, W.bride), "ning nikoh to'yiga taklif qilamiz."), W.message ? el("p", {class: "q", style: "margin-top:16px"}, W.message) : null);
+  hero.replaceChildren(el("p", null, GUEST ? GUEST + " uchun taklifnoma" : "To'yga taklifnoma"), el("h1", {class: Math.max(W.groom.length, W.bride.length) > 8 ? "long" : null}, el("span", null, W.groom), el("i", null, "va"), el("span", null, W.bride)), el("p", {class: "d"}, D.day + "-" + MONTHS[D.m - 1] + ", " + D.y));
+  const greet = sec("greet", el("h2", null, GUEST ? "Hurmatli " + GUEST + "!" : "Assalomu alaykum!"), el("p", null, "Sizni ", el("b", null, W.groom), " va ", el("b", null, W.bride), "ning nikoh to'yiga taklif qilamiz."), line() ? el("p", {class: "q", style: "margin-top:14px"}, line()) : null, W.message ? el("p", {class: "q", style: "margin-top:16px"}, W.message) : null);
   if (T.album) { album(D, names, m); return; }
   const start = el("button", {class: "btn"}, "Taklifnomani ochish"); start.onclick = () => { play(); greet.scrollIntoView({behavior: still ? "auto" : "smooth", block: "center"}); };
   m.append(el("h1", {style: "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"}, names + "ning to'y taklifnomasi"), el("div", {class: "first"}, start), greet);
@@ -258,7 +273,7 @@ function pages() {
   if (ph.length) { const box = el("div", {class: "ph"}, ...ph.map((u, i) => el("button", {type: "button", "aria-label": "Rasmni kattalashtirish", onclick: () => { $("lbi").src = u; $("lb").showModal(); }}, el("img", {src: u, alt: names + ", " + (i + 1) + "-rasm", loading: "lazy"})))); m.append(el("section", null, box)); const B = [...box.children]; parts0.push(() => { if (still) return; const r = box.getBoundingClientRect(); if (r.bottom < -300 || r.top > innerHeight + 300) return; B.forEach((b, i) => { const c = r.top + b.offsetTop + b.offsetHeight / 2 - innerHeight / 2; b.style.transform = `translate3d(0,${(c * [.05, -.07, .1][i % 3]).toFixed(1)}px,0) rotate(${[-2.2, 1.8, -1.2][i % 3]}deg)`; }); }); }
   m.append(sec("", el("h2", null, "To'y kuni"), el("div", {class: "day"}, el("b", null, D.day), el("div", null, MONTHS[D.m - 1] + " " + D.y, el("br"), WDAYS[D.wd], el("br"), "soat " + D.time)), countdown(D)));
   m.append(venue(), ...rest());
-  m.append(sec("bye", el("p", null, "Sizni kutib qolamiz"), el("h2", null, names)));
+  m.append(sec("bye", el("p", null, GUEST ? GUEST + ", sizni kutib qolamiz" : "Sizni kutib qolamiz"), el("h2", null, names)));
 }
 $("lb").onclick = () => $("lb").close();
 
@@ -276,7 +291,8 @@ async function preview() { // tuzish sahifasidan kelgan ma'lumot
   W = r.w; DEMOMODE = r.demo; T = (adm && TK_PLX.get(Q.get("d"))) || TK_PLX.get(W.theme); if (DEMOMODE && !(W.photos || []).length) W = {...W, sample: true};
   if (!T) { location.replace("../" + location.search); return; }
   document.title = W.groom + " va " + W.bride + " to'yiga taklifnoma";
-  await mount(true); document.head.append(el("meta", {name: "theme-color", content: SC.bg})); await Promise.race([document.fonts.load(`40px "${T.font}"`, W.groom + W.bride), new Promise(q => setTimeout(q, 2500))]).catch(() => {}); $("msg").hidden = true; stage.classList.remove("wait"); music(W.music_url);
+  dress(); music(W.music_url); if (!GUEST) { $("msg").hidden = true; await ask(); }
+  await mount(true); document.head.append(el("meta", {name: "theme-color", content: SC.bg})); await Promise.race([document.fonts.load(`40px "${T.font}"`, W.groom + W.bride), new Promise(q => setTimeout(q, 2500))]).catch(() => {}); $("msg").hidden = true; stage.classList.remove("wait");
   if (W.preview) { $("cta").hidden = false; $("cta").removeAttribute("href"); $("cta").textContent = "Namuna ko'rinishi"; } else if (DEMOMODE) { $("cta").hidden = false; $("cta").textContent = "Buyurtma berish"; }
   requestAnimationFrame(frame); window.TK_READY = true;
 })();

@@ -145,7 +145,7 @@ const MONTHS = ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","S
 const WDAYS = ["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];
 const WSHORT = ["Du","Se","Ch","Pa","Ju","Sh","Ya"];
 const DEFAULT_MUSIC = "https://upload.wikimedia.org/wikipedia/commons/c/c6/Canon_in_D_Major_%28ISRC_USUAN1100301%29.mp3";
-const GUEST = (new URLSearchParams(location.search).get("m") || "").trim().slice(0, 40);
+let GUEST = (new URLSearchParams(location.search).get("m") || "").trim().slice(0, 40);
 
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
@@ -538,7 +538,7 @@ function cardRsvp() {
     } else { sub.disabled = false; sub.textContent = "Javobni yuborish"; msg.replaceChildren(el("p", {class: "ok"}, "Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.")); }
   });
   let done = null; try { done = localStorage.getItem("tk_rsvp_" + W.slug); } catch (e) {}
-  show(el("h2", null, "Kelin-kuyov sizni kutmoqda"),
+  show(el("h2", null, GUEST ? GUEST + ", sizni kutmoqdamiz" : "Kelin-kuyov sizni kutmoqda"),
     el("p", null, W.groom + " & " + W.bride + " — iltimos, kelishingizni bildiring."),
     done ? el("p", {class: "ok"}, done + ", javobingiz qabul qilingan. Xohlasangiz yangilashingiz mumkin.") : null,
     form, giftBtn());
@@ -717,6 +717,10 @@ function step() {
   $("iDate").textContent = P.day + "-" + MONTHS[P.m - 1].toLowerCase() + ", " + P.y + " · " + P.time;
   document.title = W.groom + " & " + W.bride + " — to'y taklifnomasi";
   if (GUEST) { $("iNote").textContent = "Hurmatli " + GUEST + ", sizni to'yimizda kutamiz!"; $("iNote").style.cssText = "color:#b8924a;font-weight:600;font-size:16px"; }
+  if (!GUEST && !W.preview) { // har kirishda mehmonning ismi so'raladi
+    const i = el("input", {id: "gnm", maxlength: "40", autocomplete: "name", placeholder: "Masalan: Jasur aka", style: "width:100%;min-height:50px;font-size:17px;text-align:center;border:1px solid rgba(232,194,122,.6);border-radius:12px;background:rgba(255,255,255,.94);color:#2a2220;padding:0 12px"}); try { i.value = localStorage.getItem("tk_mehmon") || ""; } catch (e) {}
+    const b = el("div", {id: "gask", style: "margin-bottom:16px"}, el("label", {for: "gnm", style: "display:block;font-weight:600;margin-bottom:8px;color:#fff3f8"}, "Ismingiz nima?"), i); $("enter").before(b); i.onkeydown = e => { if (e.key === "Enter") $("enter").click(); };
+  }
   $("names").textContent = W.groom + " & " + W.bride;
   $("mus").hidden = false; initMusic(W.music_url);
   const want = !admin ? "" : location.hash.startsWith("#d-") ? location.hash.slice(3) : new URLSearchParams(location.search).get("d");
@@ -728,6 +732,7 @@ function step() {
   $("enter").textContent = "Taklifnomani ochish";
   $("enter").disabled = false;
   $("enter").onclick = () => {
+    if ($("gnm")) { const v = $("gnm").value.replace(/\s+/g, " ").trim(); if (v.length < 2) { $("iNote").textContent = "Ismingizni yozing, taklifnoma shu ismga ochiladi."; $("iNote").style.color = "#ffd0de"; $("gnm").focus(); return; } GUEST = v; try { localStorage.setItem("tk_mehmon", v); } catch (e) {} $("gnm").blur(); visited.clear(); active = -1; }
     $("intro").classList.add("gone"); $("top").hidden = false; $("ctl").hidden = false; started = true;
     playMusic();
     setTimeout(() => $("hint").classList.add("gone"), 7000);
