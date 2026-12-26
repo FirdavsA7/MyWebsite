@@ -174,6 +174,9 @@ nav button b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;b
       <p class="hint" style="margin:0 0 16px;font-size:14px">Mijozlar zallar rasmini buyurtma sahifasida ko'radi. Zalni faqat siz tanlaysiz: mijoz aytganida shu zalda taklifnoma oching.</p>
       <h3 style="font-size:26px;margin:0 0 14px">3D zallar</h3>
       <div class="halls" id="halls"></div>
+      <h3 style="font-size:26px;margin:40px 0 6px">Rasmli albomlar</h3>
+      <p class="hint" style="margin:0 0 16px;font-size:14px">Mehmon xatjildni ochadi, ichida juftlikning rasmlari. Rasm yuborgan mijozlarga eng mosi shu.</p>
+      <div class="halls" id="alb"></div>
       <h3 id="plxh" style="font-size:26px;margin:40px 0 6px">Parallaks taklifnomalar</h3>
       <p class="hint" style="margin:0 0 16px;font-size:14px">Mehmon pastga surgani sari manzara qatlam-qatlam ochiladi.</p>
       <div class="halls" id="plx"></div>
@@ -217,7 +220,7 @@ function slugify(s) {
   const map = {"а":"a","б":"b","в":"v","г":"g","ғ":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","қ":"q","л":"l","м":"m","н":"n","о":"o","ў":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ҳ":"h","ц":"s","ч":"ch","ш":"sh","ъ":"","ь":"","э":"e","ю":"yu","я":"ya","ы":"i"};
   return s.toLowerCase().split("").map(c => map[c] ?? c).join("").replace(/[`'ʻʼ‘’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 }
-const DIZAYN = [...TK_HALLS.list, ...TK_PLX.list], dzGet = id => TK_PLX.get(id) || TK_HALLS.get(id), isPlx = id => !!TK_PLX.get(id);
+const DIZAYN = [...TK_HALLS.list, ...TK_PLX.all], dzGet = id => TK_PLX.get(id) || TK_HALLS.get(id), isPlx = id => !!TK_PLX.get(id);
 const SITE = location.origin + location.pathname.replace(/\/boshqaruv\/?(index\.html)?$/, "/");
 const linkFor = (slug, guest) => SITE + "?t=" + encodeURIComponent(slug) + (guest ? "&m=" + encodeURIComponent(guest) : "");
 
@@ -294,7 +297,7 @@ function render() {
         el("span", {class: "pill" + (w.published ? "" : " off")}, w.published ? "Ochiq" : "Yashirin"),
         w.preview ? el("span", {class: "pill", style: "background:#fbe3e1;color:#a3342f"}, "To'lov kutilmoqda") : null,
         past ? el("span", {class: "pill off"}, "O'tgan") : null,
-        el("span", {class: "pill"}, (isPlx(w.theme) ? "Parallaks: " : "") + dzGet(w.theme).name),
+        el("span", {class: "pill"}, (isPlx(w.theme) ? (TK_PLX.get(w.theme).album ? "Albom: " : "Parallaks: ") : "") + dzGet(w.theme).name),
         el("span", {class: "pill"}, (w.photos || []).length + " rasm"),
         el("span", {class: "pill"}, c.n + " javob · " + c.guests + " mehmon")),
       (w.photos || []).length ? el("div", {class: "thumbs"}, w.photos.slice(0, 6).map(u => el("img", {src: u, alt: "", loading: "lazy"}))) : null,
@@ -349,7 +352,7 @@ async function upload(bucket, folder, blob, ext) {
 /* ---------- tahrirlash / yangi ---------- */
 function editor(w, zal, ord) {
   const isNew = !w;
-  const d = w ? {...w, photos: [...(w.photos || [])]} : {groom: "", bride: "", slug: "", event_at: null, venue_name: "", venue_address: "", map_url: "", message: "Hayotimizning eng baxtli kunida sizni yonimizda ko'rishni istaymiz!", music_url: "", photos: [], published: true, host_side: "kuyov", theme: zal || "klassik", ...(ord ? {groom: ord.groom, bride: ord.bride, venue_name: ord.venue, slug: slugify(ord.groom + "-" + ord.bride), preview: !(ord.price && paidOf(ord) >= ord.price), event_at: ord.event_date ? ord.event_date + "T18:00:00+05:00" : null} : {})};
+  const d = w ? {...w, photos: [...(w.photos || [])]} : {groom: "", bride: "", slug: "", event_at: null, venue_name: "", venue_address: "", map_url: "", message: "Hayotimizning eng baxtli kunida sizni yonimizda ko'rishni istaymiz!", music_url: "", photos: [], published: true, host_side: "kuyov", theme: zal || "klassik", ...(ord ? {...(ord.draft ? {theme: dzGet(ord.draft.style).id, host_side: ord.draft.side === "kelin" ? "kelin" : "kuyov", venue_address: ord.draft.address || "", map_url: ord.draft.map_url || "", message: ord.draft.message || "", photos: [...(ord.draft.photos || [])]} : {}), groom: ord.groom, bride: ord.bride, venue_name: ord.venue, slug: slugify(ord.groom + "-" + ord.bride), preview: !(ord.price && paidOf(ord) >= ord.price), event_at: ord.event_date ? ord.event_date + "T" + (ord.draft && /^\d\d:\d\d$/.test(ord.draft.time) ? ord.draft.time : "18:00") + ":00+05:00" : null} : {})};
   const P = d.event_at ? tkParts(d.event_at) : {date: "", time: "18:00"};
   let slugTouched = !isNew;
   const G = {...(giftOf(d.id) || {enabled: !!(ord && ord.gift), kelin_card: "", kelin_owner: "", kuyov_card: "", kuyov_owner: ""})}, hadG = !!giftOf(d.id);
@@ -389,7 +392,7 @@ function editor(w, zal, ord) {
   // dizayn
   d.theme = dzGet(d.theme).id;
   const nh = TK_HALLS.list.length, dzBtns = DIZAYN.map((h, i) => {
-    const b = el("button", {type: "button", class: d.theme === h.id ? "on" : "", "aria-pressed": String(d.theme === h.id)}, el("img", {src: "../dizaynlar/rasm/" + h.id + ".jpg", alt: "", loading: "lazy"}), el("span", null, (i < nh ? i + 1 : i - nh + 1) + ". " + h.name));
+    const b = el("button", {type: "button", class: d.theme === h.id ? "on" : "", "aria-pressed": String(d.theme === h.id)}, el("img", {src: "../dizaynlar/rasm/" + h.id + ".jpg", alt: "", loading: "lazy"}), el("span", null, (i < nh ? i + 1 : h.album ? i - nh + 1 : i - nh - TK_PLX.album.length + 1) + ". " + h.name));
     b.onclick = () => { d.theme = h.id; dzBtns.forEach(x => { x.className = x === b ? "on" : ""; x.setAttribute("aria-pressed", String(x === b)); }); };
     return b;
   });
@@ -460,7 +463,7 @@ function editor(w, zal, ord) {
       el("label", {for: "fs"}, "Havola nomi"), f.slug,
       el("div", {class: "hint"}, "Faqat lotin harflari, raqam va chiziqcha. Ismlardan o'zi tuziladi."),
       el("label", null, "Taklif kim tomonidan?"), el("div", {class: "seg"}, sideBtns)),
-    el("div", {class: "sec"}, el("h4", null, "Dizayn"), el("div", {class: "hint"}, "Bittasini tanlang: 3D zal yoki parallaks. Mehmonga tanlangan dizaynning o'zi ochiladi."), el("label", null, "3D zallar (" + nh + " ta)"), el("div", {class: "dzs"}, dzBtns.slice(0, nh)), el("label", {style: "margin-top:20px"}, "Parallaks taklifnomalar (" + TK_PLX.list.length + " ta)"), el("div", {class: "dzs"}, dzBtns.slice(nh))),
+    el("div", {class: "sec"}, el("h4", null, "Dizayn"), el("div", {class: "hint"}, "Bittasini tanlang: 3D zal, rasmli albom yoki parallaks. Mehmonga tanlangan dizaynning o'zi ochiladi."), el("label", null, "3D zallar (" + nh + " ta)"), el("div", {class: "dzs"}, dzBtns.slice(0, nh)), el("label", {style: "margin-top:20px"}, "Rasmli albomlar (" + TK_PLX.album.length + " ta)"), el("div", {class: "dzs"}, dzBtns.slice(nh, nh + TK_PLX.album.length)), el("label", {style: "margin-top:20px"}, "Parallaks taklifnomalar (" + TK_PLX.list.length + " ta)"), el("div", {class: "dzs"}, dzBtns.slice(nh + TK_PLX.album.length))),
     el("div", {class: "sec"}, el("h4", null, "Sana va manzil"),
       el("div", {class: "grid2"},
         el("div", null, el("label", {for: "fd"}, "Sana"), f.date),
@@ -502,7 +505,7 @@ function editor(w, zal, ord) {
     e.preventDefault(); err.textContent = "";
     const slug = slugify(f.slug.value); f.slug.value = slug;
     if (!f.groom.value.trim() || !f.bride.value.trim()) { err.textContent = "Kelin va kuyov ismini yozing."; return; }
-    if (["boshqaruv", "dizaynlar", "buyurtma", "toyona", "parallaks", "namuna", "lib", "supabase"].includes(slug) && !(d.slug === slug && !isNew)) { err.textContent = "Bu havola nomi saytning o'ziga kerak. Boshqasini yozing."; return; }
+    if (["boshqaruv", "dizaynlar", "buyurtma", "toyona", "parallaks", "yasash", "namuna", "lib", "supabase"].includes(slug) && !(d.slug === slug && !isNew)) { err.textContent = "Bu havola nomi saytning o'ziga kerak. Boshqasini yozing."; return; }
     if (slug.length < 3) { err.textContent = "Havola nomi kamida 3 ta belgidan iborat bo'lsin."; return; }
     if (!f.date.value || !f.time.value) { err.textContent = "Sana va vaqtni tanlang."; return; }
     const row = {
@@ -518,11 +521,14 @@ function editor(w, zal, ord) {
     if (gOn.checked && !gr.kelin_card && !gr.kuyov_card && !confirm("Karta yozilmagan. Mehmonlar faqat tabrik yozadi, toyona yubora olmaydi. Shunday saqlansinmi?")) return;
     if (!gOn.checked) for (const s of ["kelin", "kuyov"]) if (gr[s + "_card"].length !== 16) gr[s + "_card"] = "";
     save.disabled = true; save.textContent = "Saqlanmoqda…";
+    try { for (let i = 0; i < d.photos.length; i++) if (d.photos[i].startsWith("data:")) d.photos[i] = await upload("tk-photos", slug, await (await fetch(d.photos[i])).blob(), "jpg"); row.photos = d.photos; }
+    catch (x) { save.disabled = false; save.textContent = "Yaratish"; err.textContent = "Mijoz rasmlari yuklanmadi: " + x.message; return; }
     const q = isNew ? sb.from("tk_weddings").insert(row).select("id").single() : sb.from("tk_weddings").update(row).eq("id", d.id);
     const {data: made, error} = await q;
     save.disabled = false; save.textContent = isNew ? "Yaratish" : "Saqlash";
     if (error) { err.textContent = /duplicate|unique/i.test(error.message) ? "Bu havola nomi band. Boshqasini yozing." : error.message; return; }
     if (gOn.checked || hadG) { const u = await sb.from("tk_gift").upsert({wedding_id: isNew ? made.id : d.id, ...gr}); if (u.error) alert("Taklifnoma saqlandi, lekin toyona sozlamasi saqlanmadi: " + u.error.message); }
+    if (ord && made && ord.draft) await sb.from("tk_drafts").delete().eq("order_id", ord.id);
     if (ord && made) { const u = await sb.from("tk_orders").update({wedding_id: made.id, ...(["yangi", "boglandi"].includes(ord.status) ? {status: "jarayon"} : {})}).eq("id", ord.id); if (u.error) alert("Taklifnoma yaratildi, lekin buyurtmaga bog'lanmadi: " + u.error.message); }
     close(); toast(isNew ? "Taklifnoma yaratildi" : "Saqlandi"); load();
   });
@@ -589,7 +595,7 @@ function drawNav() {
 $("halls").append(...TK_HALLS.list.map((x, i) => el("article", null, el("img", {src: "../dizaynlar/rasm/" + x.id + ".jpg", alt: x.name + " zali", loading: "lazy"}), el("h3", null, (i + 1) + ". " + x.name), el("p", null, x.desc),
   el("a", {class: "btn ghost sm", href: "../#d-" + x.id, target: "_blank", rel: "noopener"}, "Ichiga kirish ↗"), el("button", {class: "btn gold sm", onclick: () => editor(null, x.id)}, "Shu zalda ochish"))));
 
-$("plx").append(...TK_PLX.list.map((x, i) => el("article", null, el("img", {src: "../dizaynlar/rasm/" + x.id + ".jpg", alt: x.name + " parallaks taklifnomasi", loading: "lazy"}), el("h3", null, (i + 1) + ". " + x.name), el("p", null, x.desc),
+for (const [box, L] of [["alb", TK_PLX.album], ["plx", TK_PLX.list]]) $(box).append(...L.map((x, i) => el("article", null, el("img", {src: "../dizaynlar/rasm/" + x.id + ".jpg", alt: x.name + " taklifnomasi", loading: "lazy"}), el("h3", null, (i + 1) + ". " + x.name), el("p", null, x.desc),
   el("a", {class: "btn ghost sm", href: "../parallaks/?d=" + x.id, target: "_blank", rel: "noopener"}, "Ochib ko'rish ↗"), el("button", {class: "btn gold sm", onclick: () => editor(null, x.id)}, "Shu uslubda ochish"))));
 
 /* ---------- pul va buyurtmalar ---------- */
@@ -601,10 +607,13 @@ const today = () => tkParts(new Date().toISOString()).date;
 const ST = [["yangi", "Yangi"], ["boglandi", "Bog'lanildi"], ["jarayon", "Tayyorlanmoqda"], ["tayyor", "Topshirildi"], ["bekor", "Bekor qilindi"]];
 const intl = p => { const d = String(p).replace(/\D/g, ""); return "+" + (d.length === 9 ? "998" + d : d); };
 const pair = o => o.groom || o.bride ? [o.groom, o.bride].filter(Boolean).join(" & ") : "Ismlar yozilmagan";
+let DRAFTS = [];
+async function openDraft(o, b) { b.disabled = true; const {data, error} = await sb.from("tk_drafts").select("data").eq("order_id", o.id).maybeSingle(); b.disabled = false; if (error || !data) { toast(error ? error.message : "Tuzilgan taklifnoma topilmadi"); return; } editor(null, null, {...o, draft: data.data}); }
 async function loadShop() {
+  const dr = sb.from("tk_drafts").select("order_id,style").then(r => { DRAFTS = r.data || []; }, () => {});
   const [o, p, s, g] = await Promise.all([sb.from("tk_orders").select("*").order("created_at", {ascending: false}).limit(1000), sb.from("tk_payments").select("*").order("paid_on", {ascending: false}).order("created_at", {ascending: false}).limit(5000), sb.from("tk_settings").select("*"), sb.from("tk_gift").select("*")]);
   const er = o.error || p.error || s.error || g.error; if (er) { $("olist").replaceChildren(el("div", {class: "empty", style: "grid-column:1/-1"}, "Yuklab bo'lmadi: " + er.message)); return; }
-  GIFTS = g.data || []; ORDERS = o.data || []; PAYS = p.data || [];
+  await dr; GIFTS = g.data || []; ORDERS = o.data || []; PAYS = p.data || [];
   for (const x of s.data || []) { if (x.key === "shop") SHOP = {packages: [], ...x.value}; if (x.key === "pay") PAYTEXT = x.value.text || ""; }
 }
 async function checkNew() { // panel ochiq tursa, har daqiqada yangi buyurtmani tekshiradi
@@ -626,10 +635,11 @@ function drawOrders() {
       el("div", {class: "top"}, el("h3", null, o.name), st),
       el("div", null, el("a", {href: "tel:" + tel}, tel), " · ", el("a", {href: "https://t.me/" + tel, target: "_blank", rel: "noopener"}, "Telegram")),
       el("div", {class: "meta"}, pair(o) + (o.event_date ? " · to'y " + o.event_date.split("-").reverse().join(".") : "") + (o.package ? " · " + o.package : "") + (o.gift ? " · toyona sahifasi bilan" : "")),
+      DRAFTS.some(x => x.order_id === o.id) ? el("div", {class: "meta"}, el("b", null, "Taklifnomani o'zi tuzgan: "), dzGet(DRAFTS.find(x => x.order_id === o.id).style).name) : null,
       o.venue ? el("div", {class: "meta"}, o.venue) : null, o.note ? el("p", null, "“" + o.note + "”") : null, o.admin_note ? el("p", null, el("b", null, "Eslatma: "), o.admin_note) : null,
       el("div", {class: "sum"}, el("span", null, o.price ? "Narxi " + som(o.price) : "Narx qo'yilmagan"), el("b", {style: left > 0 ? "color:#a3342f" : "color:#2f7d4f"}, !o.price ? (paid ? "To'landi " + som(paid) : "") : left > 0 ? "Qoldi " + som(left) : "To'langan")),
       el("div", {class: "row"},
-        w ? el("button", {class: "btn sm", onclick: () => editor(w)}, "Taklifnomasi") : el("button", {class: "btn sm", onclick: () => editor(null, null, o)}, "Taklifnoma yaratish"),
+        w ? el("button", {class: "btn sm", onclick: () => editor(w)}, "Taklifnomasi") : DRAFTS.some(x => x.order_id === o.id) ? el("button", {class: "btn sm", onclick: e => openDraft(o, e.currentTarget)}, "Mijoz tuzganini ochish") : el("button", {class: "btn sm", onclick: () => editor(null, null, o)}, "Taklifnoma yaratish"),
         el("button", {class: "btn gold sm", onclick: () => payForm(o)}, "+ To'lov"),
         el("button", {class: "btn ghost sm", onclick: () => copy(message(o, w))}, "Xabar nusxasi"),
         el("button", {class: "btn ghost sm", onclick: () => orderForm(o)}, "Tahrirlash")),

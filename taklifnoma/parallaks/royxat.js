@@ -17,5 +17,20 @@ window.TK_PLX = (() => {
     {id: "p-shahar", name: "Tungi shahar", desc: "Shahar chiroqlaridan mushaklar tomon ko'tarilasiz", font: "Tenor Sans", shape: "sheet", c: ["#fff1fb", "#1d1440", "#f8efff", "#b9a9dc", "#ff7eb6", "#260f33"]},
     {id: "p-ormon", name: "Sehrli o'rmon", desc: "Katta daraxtlar orasida yaltiragan tillaqo'ng'izlar", font: "Cormorant Infant", shape: "arch", c: ["#0b3b33", "#0f3530", "#f3f8df", "#a5c4b0", "#e6cf6a", "#0d2b27"]}
   ];
-  return {list: L, get: id => L.find(x => x.id === id) || null};
+  /* Albom uslublari: xatjild ochiladi, ichida juftlikning rasmlari bilan varaq.
+     c: [yozuv, varaq foni, matn, ikkilamchi matn, tugma foni, tugma matni], e: [xatjild, ichi, muhr] */
+  const A = [
+    {id: "a-xat", name: "Qizil xat", desc: "Polaroid rasm, yirtilgan xat qog'ozi va yurakli kalendar", font: "Great Vibes", c: ["#fff6ee", "#f8ece0", "#3f1414", "#85605a", "#b3131b", "#ffffff"], e: ["#a50f18", "#7d0a12", "#e8c68a"]},
+    {id: "a-olmos", name: "Olmos", desc: "Romb shaklidagi rasmlar va moviy gulbarglar", font: "Cormorant Infant", c: ["#1d3a5f", "#ffffff", "#1d3a5f", "#5f7894", "#2c62a3", "#ffffff"], e: ["#c9dcf0", "#a9c5e3", "#2c62a3"]},
+    {id: "a-marvarid", name: "Marvarid", desc: "Oq ipak, ravoq va marvarid bilan belgilangan kun", font: "Great Vibes", c: ["#4a4038", "#fffdfa", "#4a4038", "#85786c", "#7d6a55", "#ffffff"], e: ["#efe8df", "#d9cfc3", "#b79f86"]},
+    {id: "a-gortenziya", name: "Gortenziya", desc: "To'q ko'k oqshom, lojuvard va oq gortenziyalar", font: "Marck Script", c: ["#f3f5ff", "#10143a", "#eef0ff", "#aab1e2", "#8f9bff", "#10143a"], e: ["#1b2158", "#0f1338", "#c9d0ff"]},
+    {id: "a-chiziq", name: "Bir chiziq", desc: "Pastga surganingizda atirgul bitta chiziqda chiziladi", font: "Prata", c: ["#1c1c1c", "#f3f2ef", "#1c1c1c", "#6a6865", "#1c1c1c", "#ffffff"], e: ["#e6e4df", "#d2cfc8", "#1c1c1c"]},
+    {id: "a-jurnal", name: "Jurnal", desc: "Katta rasm va yirik harflar, jurnal muqovasidek", font: "Playfair Display", c: ["#fffdf8", "#f1e6da", "#2d2119", "#7a6657", "#2d2119", "#fff7ee"], e: ["#cdb49a", "#b0957a", "#2d2119"]},
+    {id: "a-qirra", name: "Oltin qirra", desc: "Oltin ko'pburchak halqa va siyohrang gullar", font: "Gabriela", c: ["#54306e", "#fcfaff", "#472a5c", "#806c90", "#6d3f8c", "#ffffff"], e: ["#d9c8ea", "#bfa6d8", "#c9a24a"]},
+    {id: "a-akvarel", name: "Akvarel", desc: "Suv bo'yoq dog'lari va mayin shaftoli gullar", font: "Bad Script", c: ["#35524a", "#fdfdf9", "#35524a", "#6d857d", "#3f7566", "#ffffff"], e: ["#cfe0d6", "#b0cabb", "#e08f7a"]},
+    {id: "a-qora", name: "Qora oltin", desc: "Sana oltin qoplama ostida, mehmon barmog'i bilan ochadi", font: "Forum", c: ["#f3dfad", "#131110", "#f6ead0", "#b9a67e", "#d8b25c", "#1a1408"], e: ["#1d1a18", "#0d0b0a", "#d8b25c"]},
+    {id: "a-chipta", name: "Kino chipta", desc: "Taklifnoma kino afishasi va chipta ko'rinishida", font: "Oranienbaum", c: ["#fff3d6", "#fff3d6", "#2a1a3a", "#6f5a78", "#d6452b", "#ffffff"], e: ["#2a1a3a", "#1b1027", "#f2b632"]}
+  ];
+  A.forEach(x => { x.album = true; x.shape = x.id; });
+  return {list: L, album: A, all: [...A, ...L], get: id => L.find(x => x.id === id) || A.find(x => x.id === id) || null};
 })();

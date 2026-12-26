@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taklifnomangizni o'zingiz tuzing</title>
+<meta name="description" content="Uslub tanlang, ism, sana va rasmlaringizni kiriting. To'y taklifnomangiz shu zahoti ko'rinadi.">
+<meta property="og:title" content="Taklifnomangizni o'zingiz tuzing"><meta property="og:description" content="Yozganingiz sari taklifnoma ko'z oldingizda tayyor bo'ladi."><meta property="og:type" content="website">
+<style>
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(../parallaks/shrift/manrope-latin.woff2) format("woff2")}
+@font-face{font-family:Forum;font-display:swap;src:url(../parallaks/shrift/forum-latin.woff2) format("woff2")}
+:root{--plum:#241326;--gold:#e8c27a;--brown:#8a6526;--ink:#2a2220;--mute:#6d5f5a;--paper:#fffaf4;--line:#dccbb8}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 Manrope,system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}h2{font-size:clamp(32px,8vw,42px)}
+header{background:var(--plum);color:#fbeff5;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}header b{font:400 23px/1.1 Forum,serif}header a{color:var(--gold);font-weight:600;font-size:15px;padding:10px 0;white-space:nowrap}
+.lay{max-width:1180px;margin:0 auto;padding:0 20px 130px}
+#st{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:18px 0 26px;list-style:none}
+#st button{width:100%;min-height:44px;border:0;border-top:4px solid var(--line);background:none;padding:8px 0 0;font-size:14px;font-weight:600;color:var(--mute);text-align:left;cursor:pointer}#st button[aria-current]{border-color:var(--brown);color:var(--ink)}#st button.ok{border-color:#cda868}#st button:disabled{cursor:default}
+.lead{color:var(--mute);margin:8px 0 20px;max-width:46ch}
+label.f{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+input.t,textarea{width:100%;min-height:52px;padding:12px 14px;font-size:16px;border:1px solid #cdbba6;border-radius:12px;background:#fff}textarea{min-height:104px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.hint{font-size:14px;color:var(--mute);margin-top:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{min-height:50px;border:1px solid #cdbba6;border-radius:12px;background:#fff;font-weight:600;font-size:15px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gr{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px;margin:12px 0 34px}
+.gr button{border:0;background:none;padding:0;cursor:pointer;text-align:left;font-weight:600;font-size:15px}.gr img{display:block;width:100%;height:auto;aspect-ratio:3/4.4;object-fit:cover;border-radius:14px;margin-bottom:7px;background:#eadfd0}.gr button[aria-pressed=true] img{outline:4px solid var(--brown);outline-offset:3px}
+h3{font:400 25px/1.15 Forum,serif}
+.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.phs>*{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden}.phs img{width:100%;height:100%;object-fit:cover;display:block}
+.phs .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,10,20,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer}.phs .up{position:absolute;left:4px;bottom:4px;min-height:44px;padding:0 12px;border:0;border-radius:99px;background:rgba(20,10,20,.72);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.phs label{display:grid;place-content:center;text-align:center;border:2px dashed #c4a77d;cursor:pointer;font-weight:600;font-size:15px;padding:8px}.phs label:focus-within{outline:3px solid #ff9cc4}.phs input{position:absolute;opacity:0;width:1px;height:1px}
+.pk{display:block;position:relative;border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 50px 16px 18px;margin-top:10px;cursor:pointer}.pk:has(:checked){border-color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown)}.pk input{position:absolute;right:18px;top:20px;width:22px;height:22px;accent-color:var(--brown)}.pk b{display:block;font:400 25px/1.15 Forum,serif}.pk span{font-weight:600;color:#7a5620}.pk small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:12px;font-weight:600;font-size:16px;cursor:pointer}.ck input{width:22px;height:22px;flex:none;accent-color:var(--brown)}
+.err{color:#a3342f;font-weight:600;margin-top:14px}.err:empty{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:var(--paper);border-top:1px solid var(--line)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:99px;border:1px solid var(--brown);background:var(--brown);color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap}.b.l{background:none;color:var(--ink);border-color:#bfa98f}.b:disabled{opacity:.6}#nx{flex:1}
+#pv{position:fixed;inset:0;z-index:10;background:var(--plum);display:none;flex-direction:column}#pv.on{display:flex}#pv iframe{flex:1;width:100%;border:0;background:var(--plum)}#pv .tp{display:flex;gap:10px;padding:10px 14px;align-items:center;justify-content:space-between}#pv .tp .b{min-height:46px;padding:0 18px;font-size:15px}#pv .tp .l{color:#fbeff5;border-color:#8d6a86}
+#done{max-width:560px;margin:0 auto;padding:70px 20px 120px;text-align:center}#done p{margin:14px 0 24px}
+.hp{position:absolute;left:-9999px}:focus-visible{outline:3px solid #ff9cc4;outline-offset:3px}
+@media(min-width:1000px){.lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;padding-bottom:60px}.bar{position:static;border:0;padding:30px 0 0;max-width:520px}#eye,#cl{display:none}#pv{display:flex;position:sticky;inset:20px auto auto;align-self:start;height:min(800px,calc(100vh - 40px));margin-top:22px;border-radius:44px;overflow:hidden;border:10px solid #1a0d1c;z-index:1}.gr{grid-template-columns:repeat(4,1fr)}form{max-width:640px}}
+</style>
+</head>
+<body>
+<header><b>Taklifnomangizni tuzing</b><a href="../buyurtma/">Biz tuzib beraylik</a></header>
+<div class="lay" id="lay"><div>
+<ol id="st"></ol>
+<form id="f" novalidate>
+<section data-s="0"><h2>Uslubni tanlang</h2><p class="lead">Keyin ham almashtirsangiz bo'ladi, yozganlaringiz saqlanib qoladi.</p>
+  <h3>Rasmli albom</h3><div class="gr" id="g1"></div><h3>Jonli manzara</h3><div class="gr" id="g2"></div></section>
+<section data-s="1" hidden><h2>Kim va qachon?</h2>
+  <label class="f" for="groom">Kuyov ismi</label><input class="t" id="groom" maxlength="40" autocomplete="off">
+  <label class="f" for="bride">Kelin ismi</label><input class="t" id="bride" maxlength="40" autocomplete="off">
+  <div class="two"><div><label class="f" for="date">To'y sanasi</label><input class="t" id="date" type="date"></div><div><label class="f" for="time">Vaqti</label><input class="t" id="time" type="time" value="18:00"></div></div>
+  <div class="f" style="font-weight:600;font-size:15px;margin:18px 0 6px">Taklif kim tomonidan?</div><div class="seg" id="side"></div></section>
+<section data-s="2" hidden><h2>Qayerda?</h2>
+  <label class="f" for="venue">To'yxona nomi</label><input class="t" id="venue" maxlength="80">
+  <label class="f" for="address">Manzil</label><input class="t" id="address" maxlength="160"><p class="hint">Shahar, tuman va mo'ljal. Mehmon bitta bosishda xaritada ochadi.</p>
+  <label class="f" for="map">Xarita havolasi (ixtiyoriy)</label><input class="t" id="map" type="url" maxlength="400" placeholder="https://yandex.uz/maps/…">
+  <label class="f" for="message">Mehmonlarga so'zingiz</label><textarea id="message" maxlength="300"></textarea></section>
+<section data-s="3" hidden><h2>Rasmlaringiz</h2><p class="lead">6 tagacha. Birinchi rasm muqovada turadi. Hozir rasm bo'lmasa, o'tkazib yuboring, keyin qo'shamiz.</p><div class="phs" id="phs"></div><p class="err" id="pe" role="status"></p></section>
+<section data-s="4" hidden><h2>Bizga yuboring</h2><p class="lead">Taklifnomani tekshirib, havolasini sizga yuboramiz. Hozir pul to'lanmaydi.</p>
+  <label class="f" for="name">Ismingiz</label><input class="t" id="name" maxlength="80" autocomplete="name">
+  <label class="f" for="phone">Telefon raqamingiz</label><input class="t" id="phone" type="tel" maxlength="24" autocomplete="tel" value="+998 ">
+  <div id="pks" role="radiogroup" aria-label="Paket" style="margin-top:18px"></div>
+  <div id="gw" hidden><label class="ck"><input type="checkbox" id="gift">Toyona sahifasi ham bo'lsin</label><p class="hint">Karta raqamini bu yerga yozmang, keyin so'raymiz.</p></div>
+  <label class="f" for="note">Yana istagingiz bormi? (ixtiyoriy)</label><textarea id="note" maxlength="500"></textarea>
+  <div class="hp" aria-hidden="true"><label>Sayt<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+  <p class="hint" style="margin-top:14px">Ism, telefon va rasmlaringiz faqat taklifnomani tayyorlash uchun kerak.</p></section>
+<p class="err" id="e" role="alert"></p>
+<div class="bar"><button type="button" class="b l" id="bk" hidden>Orqaga</button><button type="button" class="b l" id="eye">Ko'rish</button><button class="b" id="nx">Davom etish</button></div>
+</form></div>
+<aside id="pv" aria-label="Taklifnoma ko'rinishi"><div class="tp"><button type="button" class="b l" id="cl">Tahrirga qaytish</button><button type="button" class="b l" id="rp">Boshidan ko'rish</button></div><iframe id="fr" title="Taklifnoma ko'rinishi"></iframe></aside></div>
+<div id="done" tabindex="-1" hidden><h2>Rahmat, taklifnomangiz bizga keldi</h2><p>Tekshirib, tez orada siz bilan bog'lanamiz va havolani yuboramiz.</p><a class="b" id="tg" target="_blank" rel="noopener" hidden>Telegramda yozish</a></div>
+<script src="../config.js"></script><script src="../parallaks/royxat.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), H = {apikey: TK_CONFIG.key, Authorization: "Bearer " + TK_CONFIG.key, "Content-Type": "application/json"}, SAVE = "tk_yasash", TX = ["groom", "bride", "date", "time", "venue", "address", "map", "message", "name", "phone", "note"], STEPS = ["Uslub", "Ismlar", "Manzil", "Rasmlar", "Yuborish"], wide = matchMedia("(min-width:1000px)");
+const el = (t, a, ...k) => { const e = document.createElement(t); for (const x in a || {}) if (a[x] != null) x.startsWith("on") ? e.addEventListener(x.slice(2), a[x]) : e.setAttribute(x, a[x]); e.append(...k); return e; };
+let S = {style: "a-xat", side: "kuyov"}, photos = [], step = 0, far = 0, shop = {packages: []}, busy = 0;
+$("message").value = "Hayotimizning eng baxtli kunida sizni yonimizda ko'rishni istaymiz!";
+try { const o = JSON.parse(localStorage.getItem(SAVE) || "null"); if (o) { TX.forEach(k => { if (typeof o[k] === "string") $(k).value = o[k]; }); if (TK_PLX.get(o.style)) S.style = o.style; if (o.side === "kelin") S.side = "kelin"; } } catch (e) {}
+{ const q = new URLSearchParams(location.search).get("s"); if (q && TK_PLX.get(q)) S.style = q; }
+const keep = () => { try { localStorage.setItem(SAVE, JSON.stringify({...S, ...Object.fromEntries(TX.map(k => [k, $(k).value]))})); } catch (e) {} };
+$("date").min = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
+const v = k => $(k).value.trim();
+
+/* jonli ko'rinish */
+let ready = false, tm = 0; const fr = $("fr");
+const data = env => ({k: "tkpv", style: S.style, env: !!env, w: {groom: v("groom") || "Aziz", bride: v("bride") || "Malika", event_at: (v("date") || "2027-06-12") + "T" + (v("time") || "18:00") + ":00+05:00", venue_name: v("venue") || "To'yxona nomi", venue_address: v("address") || (v("venue") ? "" : "Shahar, tuman, mo'ljal"), map_url: v("map"), message: v("message"), photos: [...photos]}});
+const send = env => { if (ready) fr.contentWindow.postMessage(data(env), location.origin); };
+const show = (env, ms) => { clearTimeout(tm); if (!wide.matches && !$("pv").classList.contains("on")) return; if (!fr.src) fr.src = "../parallaks/?pv=1"; tm = setTimeout(() => send(env), ms == null ? 350 : ms); };
+addEventListener("message", e => { if (e.origin === location.origin && e.source === fr.contentWindow && e.data && e.data.k === "tkpv-ready") { ready = true; send(false); } });
+$("eye").onclick = () => { $("pv").classList.add("on"); document.body.style.overflow = "hidden"; show(false, 0); $("cl").focus(); };
+$("cl").onclick = () => { $("pv").classList.remove("on"); document.body.style.overflow = ""; $("eye").focus(); };
+$("rp").onclick = () => send(true); wide.onchange = () => show(false, 0);
+
+/* uslublar */
+const cards = L => L.map(x => { const b = el("button", {type: "button", "aria-pressed": String(x.id === S.style)}, el("img", {src: "../dizaynlar/rasm/" + x.id + ".jpg", alt: "", loading: "lazy", width: 600, height: 880}), x.name); b.onclick = () => { S.style = x.id; document.querySelectorAll(".gr button").forEach(y => y.setAttribute("aria-pressed", String(y === b))); keep(); show(false, 0); }; return b; });
+$("g1").append(...cards(TK_PLX.album)); $("g2").append(...cards(TK_PLX.list));
+$("side").append(...[["kuyov", "Kuyov tomonidan"], ["kelin", "Kelin tomonidan"]].map(([k, t]) => { const b = el("button", {type: "button", "aria-pressed": String(k === S.side)}, t); b.onclick = () => { S.side = k; [...$("side").children].forEach(y => y.setAttribute("aria-pressed", String(y === b))); keep(); }; return b; }));
+$("f").addEventListener("input", () => { if (!$("nx").disabled) $("e").textContent = ""; keep(); show(false); });
+
+/* rasmlar: telefonda kichraytiriladi */
+async function shrink(file) {
+  const u = URL.createObjectURL(file); try { const im = new Image(); im.src = u; await im.decode(); const k = Math.min(1, 1000 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); let q = .8, d = c.toDataURL("image/jpeg", q); while (d.length > 330000 && q > .35) d = c.toDataURL("image/jpeg", q -= .1); if (d.length > 340000) throw 0; return d; } finally { URL.revokeObjectURL(u); }
+}
+function drawPhotos() {
+  const L = photos.map((p, i) => el("div", {}, el("img", {src: p, alt: i + 1 + "-rasm"}), el("button", {type: "button", class: "x", "aria-label": i + 1 + "-rasmni olib tashlash", onclick: () => { photos.splice(i, 1); drawPhotos(); show(false); }}, "×"), i ? el("button", {type: "button", class: "up", onclick: () => { photos.unshift(photos.splice(i, 1)[0]); drawPhotos(); show(false); }}, "Muqovaga") : ""));
+  if (photos.length < 6) { const inp = el("input", {type: "file", accept: "image/*", multiple: ""}); inp.onchange = async () => { $("pe").textContent = "Rasmlar tayyorlanmoqda…"; busy++; let bad = 0; const F = [...inp.files], more = F.length > 6 - photos.length; for (const f of F.slice(0, 6 - photos.length)) { try { photos.push(await shrink(f)); } catch (e) { bad++; } } busy--; drawPhotos(); show(false); $("pe").textContent = bad ? bad + " ta rasm ochilmadi. JPG yoki PNG rasm tanlang." : more ? "6 tagacha rasm qo'shiladi, qolganlari olinmadi." : ""; }; L.push(el("label", {}, inp, "Rasm qo'shish")); }
+  $("phs").replaceChildren(...L);
+}
+drawPhotos();
+
+/* bosqichlar */
+function check(i) {
+  if (i === 1) { if (!v("groom")) return ["Kuyov ismini yozing.", "groom"]; if (!v("bride")) return ["Kelin ismini yozing.", "bride"]; if (!v("date")) return ["To'y sanasini tanlang.", "date"]; if (v("date") < $("date").min) return ["Bu sana o'tib ketgan. To'y sanasini tekshiring.", "date"]; if (!v("time")) return ["To'y vaqtini tanlang.", "time"]; }
+  if (i === 2) { if (!v("venue")) return ["To'yxona nomini yozing.", "venue"]; if (v("map") && !/^https?:\/\/\S+$/i.test(v("map"))) return ["Xarita havolasi https:// bilan boshlansin yoki bo'sh qoldiring.", "map"]; }
+  if (i === 3 && busy) return ["Rasmlar tayyor bo'lishini kuting.", null];
+  if (i === 4) { if (v("name").length < 2) return ["Ismingizni yozing.", "name"]; const d = v("phone").replace(/\D/g, ""); if (d.length < 9 || !/^\+?[0-9 ()-]{7,24}$/.test(v("phone"))) return ["Telefon raqamingizni to'liq yozing, masalan +998 90 123 45 67.", "phone"]; }
+}
+function go(i, quiet) {
+  step = i; far = Math.max(far, i); document.querySelectorAll("[data-s]").forEach(s => { s.hidden = +s.dataset.s !== i; }); $("e").textContent = ""; $("bk").hidden = !i; $("nx").textContent = i === 4 ? "Yuborish" : "Davom etish";
+  $("st").replaceChildren(...STEPS.map((t, n) => { const b = el("button", {type: "button", class: n < far && n !== i ? "ok" : null, "aria-current": n === i ? "step" : null}, t); b.disabled = n > far; b.onclick = () => { if (n > step) for (let q = step; q < n; q++) if (fail(q)) return; go(n); }; return el("li", {}, b); }));
+  if (!quiet) scrollTo(0, 0);
+}
+function fail(i) { const r = check(i); if (!r) return false; if (step !== i) go(i); $("e").textContent = r[0]; if (r[1]) $(r[1]).focus(); return true; }
+$("bk").onclick = () => go(step - 1);
+$("f").onsubmit = async ev => {
+  ev.preventDefault(); if (step < 4) { if (!fail(step)) go(step + 1); return; }
+  for (let i = 1; i < 5; i++) if (fail(i)) return; if (v("hp")) return;
+  const pk = document.querySelector("[name=pk]:checked"), w = data().w, nx = $("nx"); nx.disabled = true; nx.textContent = "Yuborilmoqda…";
+  try {
+    const r = await fetch(TK_CONFIG.url + "/rest/v1/rpc/tk_order_draft", {method: "POST", headers: H, body: JSON.stringify({p_order: {name: v("name"), phone: v("phone"), groom: v("groom"), bride: v("bride"), event_date: v("date"), venue: v("venue"), package: pk ? pk.value : "", note: v("note"), gift: !$("gw").hidden && $("gift").checked}, p_draft: {style: S.style, side: S.side, time: v("time"), address: v("address"), map_url: v("map"), message: v("message"), photos}})});
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.code === "P0001" ? j.message + "." : "Yuborib bo'lmadi. Birozdan keyin qayta urinib ko'ring."); }
+    try { localStorage.removeItem(SAVE); } catch (e) {} $("lay").hidden = true; $("done").hidden = false; $("done").focus(); scrollTo(0, 0);
+    if (shop.telegram) { $("tg").href = "https://t.me/" + encodeURIComponent(shop.telegram) + "?text=" + encodeURIComponent("Assalomu alaykum! Saytda taklifnomamni tuzib yubordim. Ismim " + v("name") + "."); $("tg").hidden = false; }
+  } catch (x) { $("e").textContent = x instanceof TypeError ? "Internetni tekshirib, qayta yuboring." : x.message; }
+  nx.disabled = false; nx.textContent = "Yuborish";
+};
+(async () => { try { const r = await fetch(TK_CONFIG.url + "/rest/v1/tk_settings?key=eq.shop&select=value", {headers: H}); if (r.ok) shop = Object.assign(shop, ((await r.json())[0] || {}).value); } catch (e) {}
+  $("pks").append(...(shop.packages || []).map((p, i) => { const r = el("input", {type: "radio", name: "pk", value: p.name}); r.checked = !i; return el("label", {class: "pk"}, r, el("b", {}, p.name), el("span", {}, p.price ? String(p.price).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm" : "Narxi kelishiladi"), el("small", {}, (p.items || []).join(", "))); }));
+  const g = () => { const c = document.querySelector("[name=pk]:checked"), p = (shop.packages || []).find(x => c && x.name === c.value); $("gw").hidden = !(p && p.gift); }; $("pks").addEventListener("change", g); g();
+  if (shop.open === false) { $("nx").disabled = true; $("e").textContent = "Hozircha yangi buyurtma olinmayapti. Birozdan keyin qayta kirib ko'ring."; } })();
+go(0, true); show(false, 0);
+}
+</script>
+</body>
+</html>

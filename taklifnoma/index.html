@@ -123,7 +123,7 @@ form textarea{min-height:64px;resize:vertical}
 <script src="config.js"></script>
 <script>
 // Parallaks uslubidagi taklifnoma 3D yuklanmasidan oldin o'z sahifasiga o'tadi (eski havola o'zgarmaydi)
-window.TK_PLXGO = th => { if (!/^p-/.test(th || "")) return false; const q = new URLSearchParams(location.search), h = decodeURIComponent(location.hash.slice(1)); if (h && !h.startsWith("d-") && !q.get("t")) q.set("t", h); q.delete("d"); location.replace("parallaks/?" + q); return true; };
+window.TK_PLXGO = th => { if (!/^[pa]-/.test(th || "")) return false; const q = new URLSearchParams(location.search), h = decodeURIComponent(location.hash.slice(1)); if (h && !h.startsWith("d-") && !q.get("t")) q.set("t", h); q.delete("d"); location.replace("parallaks/?" + q); return true; };
 { const q = new URLSearchParams(location.search), h = location.hash.slice(1), s = h && !h.startsWith("d-") ? decodeURIComponent(h) : q.get("t"); if (s && !h.startsWith("d-") && !q.get("d")) fetch(TK_CONFIG.url + "/rest/v1/tk_weddings?select=theme&slug=eq." + encodeURIComponent(s), {headers: {apikey: TK_CONFIG.key, Authorization: "Bearer " + TK_CONFIG.key}}).then(r => r.json()).then(d => { if (d && d[0]) TK_PLXGO(d[0].theme); }).catch(() => {}); }
 </script>
 <script src="lib/three.min.js"></script>
