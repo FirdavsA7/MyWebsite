@@ -59,22 +59,15 @@ button,input,textarea{font:inherit;color:inherit}
 #dots{display:flex;gap:6px;pointer-events:auto}
 #dots i{width:8px;height:8px;border-radius:50%;background:#d9c8b3;transition:.3s}
 #dots i.on{background:var(--gold);transform:scale(1.25)}
-#dz{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 50px);left:50%;transform:translateX(-50%);z-index:21;display:flex;align-items:center;background:var(--card);border:1px solid #eadccb;border-radius:99px;white-space:nowrap}
-#dz[hidden]{display:none}
-#dz button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#8a6526}
-#dz a{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;min-width:150px;text-align:center;padding:12px 0}
 #cta{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 50px);left:50%;transform:translateX(-50%);z-index:21;display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--card);border:1px solid #eadccb;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 #cta.wait{background:#fbe3e1;border-color:#e8b9b5;color:#8a2a26;pointer-events:none;min-height:38px}
-#veil{position:fixed;inset:0;z-index:19;background:#140a18;opacity:0;pointer-events:none;transition:opacity .25s}#veil.on{opacity:1}
 </style>
 <div id="top" hidden>
   <span class="chip" id="names"></span>
   <span id="dots"></span>
   <span style="display:flex;gap:8px"><button class="chip" id="rot" aria-label="Kamerani 360 gradus aylantirish">360°</button><button class="chip" id="mus" aria-label="Musiqa" hidden>🔇</button></span>
 </div>
-<div id="dz" hidden><button id="dzPrev" aria-label="Oldingi dizayn">‹</button><a href='dizaynlar/' id='dzName'></a><button id="dzNext" aria-label="Keyingi dizayn">›</button></div>
 <a id="cta" href="buyurtma/" hidden></a>
-<div id="veil"></div>
 
 <style>
 #card{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 138px);transform:translate(-50%,20px);z-index:6;width:min(440px,calc(100% - 24px));max-height:min(58vh,520px);overflow:auto;padding:20px 20px 18px;border-radius:22px;background:var(--card);border:1px solid #eadccb;box-shadow:0 24px 60px -30px rgba(80,50,20,.55);opacity:0;pointer-events:none;transition:.35s;backdrop-filter:blur(10px)}
@@ -188,7 +181,7 @@ async function loadWedding() {
   } catch (e) { return {w: DEMO, sb: null, demo: true}; }
 }
 
-// Dizaynlarni ko'rish/almashtirish faqat admin uchun: boshqaruv panelida kirilgan bo'lsa ishlaydi
+// Panel'dagi "Ichiga kirish" (#d-...) havolasi faqat admin uchun ishlaydi; saytning o'zida dizayn tanlash yo'q
 async function isAdmin() {
   try {
     const key = "sb-" + new URL(TK_CONFIG.url).hostname.split(".")[0] + "-auth-token";
@@ -461,7 +454,6 @@ function setHall(id) {
   buildWorld(W);
   if (!renderer) $("c").style.background = `linear-gradient(${h.bg}, ${h.accent})`;
   visited.clear(); active = -1; hideCard();
-  const i = TK_HALLS.list.indexOf(h); $("dzName").textContent = (i + 1) + " / " + TK_HALLS.list.length + " · " + h.name;
 }
 
 /* ---------- kartochkalar ---------- */
@@ -635,14 +627,7 @@ $("mus").addEventListener("pointerup", e => e.stopPropagation());
 aud.onplay = aud.onpause = musLabel;
 document.addEventListener("visibilitychange", () => { if (document.hidden) aud.pause(); else if (started) playMusic(); });
 
-/* dizaynlarni almashtirish (faqat admin) */
 let DESIGN = "klassik";
-function flip(n) {
-  const L = TK_HALLS.list, i = L.findIndex(h => h.id === HALL.id); DESIGN = L[(i + n + L.length) % L.length].id;
-  $("veil").classList.add("on");
-  setTimeout(async () => { await loadPano(DESIGN); setHall(DESIGN); try { const u = new URL(location.href); u.searchParams.delete("d"); u.hash = "d-" + DESIGN; history.replaceState(null, "", u); } catch (e) {} setTimeout(() => $("veil").classList.remove("on"), 60); }, 280);
-}
-$("dzPrev").onclick = () => flip(-1); $("dzNext").onclick = () => flip(1);
 
 /* ---------- animatsiya ---------- */
 const clock = new THREE.Clock(); let started = false, slow = 16, lastT = performance.now(), fN = 0, pr = Math.min(devicePixelRatio, 1.75);
@@ -730,9 +715,8 @@ function step() {
   $("mus").hidden = false; initMusic(W.music_url);
   const want = !admin ? "" : location.hash.startsWith("#d-") ? location.hash.slice(3) : new URLSearchParams(location.search).get("d");
   DESIGN = want && TK_HALLS.list.some(h => h.id === want) ? want : (W.theme || "klassik");
-  const pick = admin && (DEMOMODE || !!want); $("dz").hidden = !pick;
-  if (!pick && W.preview) { $("cta").hidden = false; $("cta").className = "wait"; $("cta").removeAttribute("href"); $("cta").textContent = "Namuna ko'rinishi"; }
-  else if (!pick && DEMOMODE) { $("cta").hidden = false; $("cta").textContent = "O'zimga buyurtma berish"; }
+  if (W.preview) { $("cta").hidden = false; $("cta").className = "wait"; $("cta").removeAttribute("href"); $("cta").textContent = "Namuna ko'rinishi"; }
+  else if (DEMOMODE) { $("cta").hidden = false; $("cta").textContent = "O'zimga buyurtma berish"; }
   $("enter").textContent = "Zal tayyorlanmoqda…"; await new Promise(r => setTimeout(r, 30));
   await loadPano(DESIGN); setHall(DESIGN); requestAnimationFrame(step);
   $("enter").textContent = "Taklifnomani ochish";
