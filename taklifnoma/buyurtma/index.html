@@ -27,7 +27,21 @@ h1{font-size:clamp(46px,9vw,84px)}h2{font-size:clamp(36px,6vw,56px)}
 .btn.line{background:none;color:#fbeff5;border-color:#8d6a86}
 .btn:disabled{opacity:.6}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.what{background:var(--plum2);padding:64px 0}
+.halls{background:var(--plum2);padding:64px 0}.halls p{margin:16px 0 0;max-width:46ch;color:#dfc7d6;font-size:18px}
+.halls ul{list-style:none;margin:32px -20px 0;padding:4px 20px 14px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px}
+.halls li{flex:none;width:min(62vw,230px);scroll-snap-align:start}
+.halls button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:center;border-radius:99px 99px 12px 12px}
+.halls img{display:block;width:100%;height:auto;aspect-ratio:3/4.4;object-fit:cover;border-radius:999px 999px 12px 12px;background:#241326}
+.halls b{display:block;margin-top:12px;font:600 23px/1.15 "Cormorant Garamond",serif;color:#fbeff5}
+#hd{margin:auto;width:min(400px,calc(100% - 28px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid #8d6a86;border-radius:22px;background:var(--plum);color:#fbeff5;text-align:center}
+#hd::backdrop{background:#140a18d9}
+#hd img{display:block;width:auto;height:auto;max-width:100%;max-height:56dvh;margin:0 auto;border-radius:999px 999px 14px 14px}
+#hd h3{font-size:32px;margin:16px 0 6px}#hd p{color:#dfc7d6;font-size:16px}
+#hd .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#hd .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:#3a1d3c;color:#fbeff5;font-size:26px;line-height:1;cursor:pointer}
+button:focus-visible{outline:3px solid #ff9cc4;outline-offset:3px}
+@media(min-width:820px){.halls{padding:88px 0 96px}.halls ul{display:grid;grid-template-columns:repeat(5,1fr);gap:32px 20px;margin:40px 0 0;padding:0;overflow:visible}.halls li{width:auto}.halls button:hover img{outline:1px solid var(--gold);outline-offset:5px}}
+.what{background:var(--plum);padding:64px 0}
 .what ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:0 40px}
 .what li{padding:18px 0;border-top:1px solid #6b476a}
 .what b{display:block;font:600 25px/1.15 "Cormorant Garamond",serif;color:var(--gold);margin-bottom:4px}
@@ -61,6 +75,37 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{ou
   <div class="acts"><a class="btn" href="#buyurtma">Buyurtma berish</a><a class="btn line" href="../">Namunani ochish</a></div></div>
   <a class="pic" href="../" aria-label="Namuna taklifnomani ochish"><img src="namuna.jpg" width="600" height="880" alt="Binafsha to'y zali: gullar, shamlar va sahnadagi kelin-kuyov"></a>
 </header>
+<section class="halls" id="zallar"><div class="wrap"><h2>25 xil zal</h2>
+  <p>Har biri boshqacha bezatilgan. Yoqqanini ayting, taklifnomangizni shu zalda tayyorlaymiz.</p>
+  <ul id="hl">
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/klassik.jpg" width="600" height="880" loading="lazy" alt="Arkali nishalar, LED chiziqlar, halqa qandillar"><b>Binafsha oqshom</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/oqsaroy.jpg" width="600" height="880" loading="lazy" alt="Yo'lli ustunlar, gumbazsimon shift, billur qandil"><b>Oq saroy</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/samarqand.jpg" width="600" height="880" loading="lazy" alt="Moviy koshinlar, peshtoq va yulduzli gumbazlar"><b>Samarqand</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/xiva.jpg" width="600" height="880" loading="lazy" alt="O'yma yog'och ustunlar, ochiq hovli, shom osmoni"><b>Xiva ayvoni</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/gotika.jpg" width="600" height="880" loading="lazy" alt="Nayza arklar, rangli vitrajlar, shamli g'ildiraklar"><b>Gotik sobor</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/oranjereya.jpg" width="600" height="880" loading="lazy" alt="Temir karkas va shisha tom, yashil o'simliklar, kun nuri"><b>Shisha oranjereya</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/bog.jpg" width="600" height="880" loading="lazy" alt="Ochiq osmon ostida gul arklari yo'lagi"><b>Gulli bog'</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/sohil.jpg" width="600" height="880" loading="lazy" alt="Oq ipak chodir, palmalar va quyosh botishi"><b>Dengiz sohili</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/oydin.jpg" width="600" height="880" loading="lazy" alt="Suv ustidagi yo'lak, uchar fonuslar va to'lin oy"><b>Oydin ko'l</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/artdeko.jpg" width="600" height="880" loading="lazy" alt="Qora marmar, oltin pog'onalar, quyosh naqshlari"><b>Art-deko</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/qish.jpg" width="600" height="880" loading="lazy" alt="Muz kristallari, qorli archalar, shimol yog'dusi"><b>Qish ertagi</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/futur.jpg" width="600" height="880" loading="lazy" alt="Oq to'lqinsimon portallar, burilib boruvchi tunnel"><b>Kelajak</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/osmonopar.jpg" width="600" height="880" loading="lazy" alt="88-qavatdagi shisha zal, pastda tungi shahar chiroqlari"><b>Osmono'par</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/vistariya.jpg" width="600" height="880" loading="lazy" alt="Osilib turgan binafsha gullar ostidagi oq pergola"><b>Vistariya tunneli</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/sakura.jpg" width="600" height="880" loading="lazy" alt="Qizil darvozalar, gullagan sakuralar, pagoda va qorli tog'"><b>Sakura bog'i</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/opera.jpg" width="600" height="880" loading="lazy" alt="Uch qavat oltin balkonlar, qizil baxmal, freskali gumbaz"><b>Opera teatri</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/riyod.jpg" width="600" height="880" loading="lazy" alt="Taqa shaklidagi arklar, moviy hovuzlar, mis fonuslar"><b>Marokash riyodi</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/suvosti.jpg" width="600" height="880" loading="lazy" alt="Shisha tunnel, marjonlar, baliqlar galasi va meduzalar"><b>Suv osti saroyi</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/koinot.jpg" width="600" height="880" loading="lazy" alt="Yulduzlar orasidagi yo'lak, sayyoralar va tumanlik"><b>Koinot</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/bulut.jpg" width="600" height="880" loading="lazy" alt="Osmondagi marmar yo'lak, uchar orollar va oltin darvoza"><b>Bulutlar ustida</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/loft.jpg" width="600" height="880" loading="lazy" alt="G'isht devor, katta derazalar, Edison lampalari va ko'katlar"><b>Loft</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/shale.jpg" width="600" height="880" loading="lazy" alt="Uchburchak yog'och zal, qorli cho'qqilar va ko'l manzarasi"><b>Tog' shalesi</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/santorini.jpg" width="600" height="880" loading="lazy" alt="Oppoq uylar, ko'k gumbazlar, bugenvilla va moviy dengiz"><b>Santorini</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/registon.jpg" width="600" height="880" loading="lazy" alt="Yoritilgan uch madrasa, minoralar va yulduzli osmon"><b>Registon kechasi</b></button></li>
+  <li><button type="button" aria-haspopup="dialog"><img src="../dizaynlar/rasm/sharshara.jpg" width="600" height="880" loading="lazy" alt="Yashil dara, sharsharalar, lianalar va yog'och yo'lak"><b>Tropik sharshara</b></button></li>
+  </ul></div></section>
+<dialog id="hd" aria-labelledby="hdn"><button type="button" class="x" id="hx" aria-label="Yopish">×</button><img id="hdi" width="600" height="880" alt=""><h3 id="hdn"></h3><p id="hdd"></p>
+<div class="nav"><button type="button" class="btn line" id="hp1">Oldingi</button><button type="button" class="btn line" id="hn1">Keyingi</button></div></dialog>
 <section class="what"><div class="wrap"><h2>Bitta havolada hammasi bor</h2><ul>
   <li><b>Sizning rasmlaringiz</b>Zal bo'ylab ramkalarda 6 tagacha rasm turadi.</li>
   <li><b>Sana va sanoq</b>To'ygacha necha kun, soat va daqiqa qolgani ko'rinadi.</li>
@@ -70,7 +115,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{ou
 </ul></div></section>
 <main class="paper" id="buyurtma"><div class="wrap">
   <div id="order"><h2>Buyurtma berish</h2>
-  <p class="note">Ma'lumot qoldiring, siz bilan bog'lanamiz va zal dizaynlarini ko'rsatamiz.</p>
+  <p class="note">Ma'lumot qoldiring, siz bilan bog'lanamiz va zalni birga tanlaymiz.</p>
   <form id="f" novalidate>
     <div class="pks" id="pks" role="radiogroup" aria-label="Paket"></div>
     <div class="g">
@@ -98,6 +143,13 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{ou
 const $ = id => document.getElementById(id), H = {apikey: TK_CONFIG.key, Authorization: "Bearer " + TK_CONFIG.key, "Content-Type": "application/json"}; let shop = {packages: []};
 const som = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
 const link = (t, h) => { const a = document.createElement("a"); a.textContent = t; a.href = h; if (/^http/.test(h)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+/* zallar galereyasi: faqat ko'rish uchun, zalni admin tanlaydi */
+const hb = [...document.querySelectorAll("#hl button")], hd = $("hd"); let hi = 0;
+function hall(i) { hi = (i + hb.length) % hb.length; const m = hb[hi].querySelector("img"); $("hdi").src = m.src; $("hdi").alt = m.alt; $("hdn").textContent = hb[hi].querySelector("b").textContent; $("hdd").textContent = m.alt; }
+hb.forEach((b, i) => { b.onclick = () => { hall(i); hd.showModal(); }; });
+$("hp1").onclick = () => hall(hi - 1); $("hn1").onclick = () => hall(hi + 1); $("hx").onclick = () => hd.close();
+hd.addEventListener("click", e => { if (e.target === hd) hd.close(); });
+hd.addEventListener("keydown", e => { if (e.key === "ArrowLeft") hall(hi - 1); if (e.key === "ArrowRight") hall(hi + 1); });
 $("d").min = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
 (async () => {
   try { const r = await fetch(TK_CONFIG.url + "/rest/v1/tk_settings?key=eq.shop&select=value", {headers: H}); if (r.ok) shop = Object.assign(shop, ((await r.json())[0] || {}).value); } catch (e) {}

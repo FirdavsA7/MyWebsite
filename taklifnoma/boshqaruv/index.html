@@ -171,7 +171,7 @@ nav button b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;b
       <div id="list"></div>
     </section>
     <section data-tab="zallar" hidden>
-      <p class="hint" style="margin:0 0 16px;font-size:14px">Zallarni faqat siz ko'rasiz. Mijozga o'z telefoningizdan ko'rsating, tanlaganida shu zalda taklifnoma oching.</p>
+      <p class="hint" style="margin:0 0 16px;font-size:14px">Mijozlar zallar rasmini buyurtma sahifasida ko'radi. Zalni faqat siz tanlaysiz: mijoz aytganida shu zalda taklifnoma oching.</p>
       <div class="halls" id="halls"></div>
     </section>
     <section data-tab="hisob" hidden><div id="money"></div></section>
@@ -454,7 +454,7 @@ function editor(w, zal, ord) {
       el("label", {for: "fs"}, "Havola nomi"), f.slug,
       el("div", {class: "hint"}, "Faqat lotin harflari, raqam va chiziqcha. Ismlardan o'zi tuziladi."),
       el("label", null, "Taklif kim tomonidan?"), el("div", {class: "seg"}, sideBtns)),
-    el("div", {class: "sec"}, el("h4", null, "Zal dizayni (" + TK_HALLS.list.length + " ta)"), el("div", {class: "hint"}, "Bu ro'yxatni faqat siz ko'rasiz. Mehmonlarga tanlangan zalning o'zi ochiladi."), el("div", {class: "dzs"}, dzBtns)),
+    el("div", {class: "sec"}, el("h4", null, "Zal dizayni (" + TK_HALLS.list.length + " ta)"), el("div", {class: "hint"}, "Zalni faqat siz tanlaysiz. Mehmonlarga tanlangan zalning o'zi ochiladi."), el("div", {class: "dzs"}, dzBtns)),
     el("div", {class: "sec"}, el("h4", null, "Sana va manzil"),
       el("div", {class: "grid2"},
         el("div", null, el("label", {for: "fd"}, "Sana"), f.date),
